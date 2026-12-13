@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { User } from 'lucide-react';
 
 type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -67,11 +68,12 @@ const AvatarBox: React.FC<AvatarBoxProps> = ({
   }
 
   const toneClass = AVATAR_TONES[Math.abs(seedId) % AVATAR_TONES.length];
+  const hasName = name.trim().length > 0;
   return (
     <div
       className={`${shapeClass} ${toneClass} flex shrink-0 items-center justify-center font-extrabold tracking-tight shadow-xs`}
     >
-      {getInitials(name)}
+      {hasName ? getInitials(name) : <User className="h-1/2 w-1/2" />}
     </div>
   );
 };

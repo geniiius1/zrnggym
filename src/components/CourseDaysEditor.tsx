@@ -117,20 +117,20 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                   value={day.title}
                   onChange={(e) => updateDay(dayIdx, { title: e.target.value })}
                   placeholder={`Day ${dayIdx + 1}`}
-                  className="calm-input !py-1.5 font-bold"
+                  className="calm-input calm-input-sm font-bold"
                 />
                 <input
                   type="text"
                   value={day.warmup}
                   onChange={(e) => updateDay(dayIdx, { warmup: e.target.value })}
                   placeholder={isKu ? 'گەرمکردن...' : 'Warm-up...'}
-                  className="calm-input !py-1.5 !text-xs"
+                  className="calm-input calm-input-sm"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => removeDay(dayIdx)}
-                className="inline-flex items-center gap-1 self-end rounded-xl px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                className="inline-flex h-[36px] w-[36px] items-center justify-center self-end rounded-xl text-rose-600 transition hover:bg-rose-50 dark:hover:bg-rose-950/40"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -145,7 +145,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                       value={ex.name}
                       onChange={(e) => updateExercise(dayIdx, exIdx, { name: e.target.value })}
                       placeholder={isKu ? 'ناوی ڕاهێنان' : 'Exercise name'}
-                      className="calm-input !px-2.5 !py-1.5 !text-xs font-semibold"
+                      className="calm-input calm-input-sm font-semibold"
                     />
                   </div>
                   <div className="col-span-3 sm:col-span-1">
@@ -154,7 +154,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                       value={ex.sets}
                       onChange={(e) => updateExercise(dayIdx, exIdx, { sets: e.target.value })}
                       placeholder={isKu ? 'سێت' : 'Sets'}
-                      className="calm-input font-mono-num !px-1.5 !py-1.5 text-center !text-xs font-bold"
+                      className="calm-input calm-input-sm font-mono-num !px-1.5 text-center font-bold"
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-2">
@@ -163,7 +163,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                       value={ex.reps}
                       onChange={(e) => updateExercise(dayIdx, exIdx, { reps: e.target.value })}
                       placeholder={isKu ? 'دووبارە' : 'Reps'}
-                      className="calm-input font-mono-num !px-2 !py-1.5 text-center !text-xs font-bold"
+                      className="calm-input calm-input-sm font-mono-num !px-2 text-center font-bold"
                     />
                   </div>
                   <div className="col-span-3 sm:col-span-1">
@@ -172,7 +172,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                       value={ex.rest}
                       onChange={(e) => updateExercise(dayIdx, exIdx, { rest: e.target.value })}
                       placeholder={isKu ? 'پشوو' : 'Rest'}
-                      className="calm-input font-mono-num !px-1.5 !py-1.5 text-center !text-xs"
+                      className="calm-input calm-input-sm font-mono-num !px-1.5 text-center"
                     />
                   </div>
                   <div className="col-span-12 sm:col-span-3">
@@ -181,7 +181,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                       value={ex.notes}
                       onChange={(e) => updateExercise(dayIdx, exIdx, { notes: e.target.value })}
                       placeholder={isKu ? 'تێبینی...' : 'Cue / note...'}
-                      className="calm-input !px-2.5 !py-1.5 !text-xs"
+                      className="calm-input calm-input-sm"
                     />
                   </div>
                   <div className="col-span-12 flex items-center justify-end gap-0.5 sm:col-span-1">
@@ -203,7 +203,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
               <select
                 value={activeMuscle}
                 onChange={(e) => setMuscleFilterByDay((p) => ({ ...p, [dayIdx]: e.target.value }))}
-                className="calm-input !w-auto !px-2.5 !py-1.5 !text-xs"
+                className="calm-input calm-input-sm !w-auto"
               >
                 {muscleGroups.map((m) => (
                   <option key={m} value={m}>
@@ -215,7 +215,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
               <select
                 value={selectedExByDay[dayIdx] || ''}
                 onChange={(e) => setSelectedExByDay((p) => ({ ...p, [dayIdx]: e.target.value }))}
-                className="calm-input min-w-[200px] flex-1 !px-2.5 !py-1.5 !text-xs"
+                className="calm-input calm-input-sm min-w-[200px] flex-1"
               >
                 <option value="">{isKu ? 'هەڵبژاردن لە ڕاهێنانەکان...' : 'Select exercise...'}</option>
                 {filteredExercises.map((ex) => (
@@ -225,11 +225,11 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                 ))}
               </select>
 
-              <button type="button" onClick={() => addExerciseFromLibrary(dayIdx)} className="btn-primary !px-3 !py-1.5 !text-xs">
+              <button type="button" onClick={() => addExerciseFromLibrary(dayIdx)} className="btn-primary btn-sm">
                 <Plus className="h-3.5 w-3.5" /> {isKu ? 'زیادکردن' : 'Add'}
               </button>
 
-              <button type="button" onClick={() => addCustomExercise(dayIdx)} className="btn-secondary !px-3 !py-1.5 !text-xs">
+              <button type="button" onClick={() => addCustomExercise(dayIdx)} className="btn-secondary btn-sm">
                 {isKu ? '+ تایبەت' : '+ Custom'}
               </button>
             </div>

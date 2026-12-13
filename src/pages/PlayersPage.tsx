@@ -129,7 +129,7 @@ export const PlayersPage: React.FC = () => {
       {/* Filters Toolbar */}
       <div className="calm-card flex flex-col gap-3 p-3.5 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-[#8B9893]" />
+          <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B9893]" />
           <input
             ref={searchInputRef}
             type="text"
@@ -142,13 +142,13 @@ export const PlayersPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute end-2.5 top-2 rounded-lg p-1 text-[#7D8A85] hover:bg-[#E7EBE5] hover:text-[#17201D] dark:hover:bg-white/10"
+              className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#7D8A85] hover:bg-[#E7EBE5] hover:text-[#17201D] dark:hover:bg-white/10"
               aria-label="Clear search"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           ) : (
-            <span className="font-mono-num pointer-events-none absolute end-3 top-2.5 hidden rounded border border-[#DCE1DA] px-1.5 text-[10px] text-[#8B9893] sm:inline dark:border-white/10">
+            <span className="font-mono-num pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 hidden rounded border border-[#DCE1DA] px-1.5 text-[10px] text-[#8B9893] sm:inline dark:border-white/10">
               /
             </span>
           )}
@@ -158,7 +158,7 @@ export const PlayersPage: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="calm-input !w-auto !py-2 !text-xs font-semibold"
+            className="calm-input !w-auto !text-xs font-semibold"
           >
             <option value="All">{t.players.allStatuses}</option>
             <option value="Intake Pending">{t.statusMap['Intake Pending']}</option>
@@ -171,7 +171,7 @@ export const PlayersPage: React.FC = () => {
           <select
             value={goalFilter}
             onChange={(e) => setGoalFilter(e.target.value)}
-            className="calm-input !w-auto !py-2 !text-xs font-semibold"
+            className="calm-input !w-auto !text-xs font-semibold"
           >
             <option value="All">{t.players.allGoals}</option>
             <option value="Fat Loss">{t.goalMap['Fat Loss']}</option>
@@ -181,11 +181,11 @@ export const PlayersPage: React.FC = () => {
             <option value="Athletic">{t.goalMap['Athletic']}</option>
           </select>
 
-          <div className="flex rounded-xl border border-[#D8DFD6] bg-[#F5F7F4] p-0.5 dark:border-white/10 dark:bg-[#141918]">
+          <div className="flex h-[42px] items-center rounded-xl border border-[#D8DFD6] bg-[#F5F7F4] p-1 dark:border-white/10 dark:bg-[#141918]">
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={`rounded-lg p-1.5 transition ${
+              className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
                 viewMode === 'table'
                   ? 'bg-white text-teal-800 shadow-2xs dark:bg-teal-600 dark:text-white'
                   : 'text-[#6B7974]'
@@ -197,7 +197,7 @@ export const PlayersPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode('cards')}
-              className={`rounded-lg p-1.5 transition ${
+              className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
                 viewMode === 'cards'
                   ? 'bg-white text-teal-800 shadow-2xs dark:bg-teal-600 dark:text-white'
                   : 'text-[#6B7974]'

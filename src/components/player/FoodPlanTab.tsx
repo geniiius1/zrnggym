@@ -213,7 +213,7 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
             <select
               value={selectedTemplateId}
               onChange={(e) => setSelectedTemplateId(e.target.value)}
-              className="calm-input !w-auto !py-2 !text-xs font-semibold"
+              className="calm-input calm-input-sm !w-auto font-semibold"
             >
               {templates.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -225,7 +225,7 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
               type="button"
               disabled={saving || !selectedTemplateId}
               onClick={handleAssignTemplate}
-              className="btn-primary !px-3.5 !py-2 !text-xs"
+              className="btn-primary btn-sm"
             >
               <Sparkles className="h-3.5 w-3.5" /> {isKu ? 'بەکارهێنانی نموونە' : 'Apply Template'}
             </button>
@@ -233,7 +233,7 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
               type="button"
               disabled={saving}
               onClick={handleCreateCustomBlank}
-              className="btn-secondary !px-3.5 !py-2 !text-xs"
+              className="btn-secondary btn-sm"
             >
               <Plus className="h-3.5 w-3.5" /> {isKu ? 'نوێ' : 'New'}
             </button>
@@ -293,18 +293,18 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={() => setPrintOpen(true)} className="btn-secondary !px-3.5 !py-2 !text-xs">
+                <button type="button" onClick={() => setPrintOpen(true)} className="btn-secondary btn-sm">
                   <Printer className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
                   {isKu ? 'PDF / کۆپی' : 'PDF / Copy'}
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleDeletePlan(currentPlan.id)}
-                  className="cursor-pointer rounded-xl border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
+                  className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-xl border border-rose-200 text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
-                <button type="button" disabled={saving} onClick={handleSavePlan} className="btn-primary !px-4 !py-2 !text-xs">
+                <button type="button" disabled={saving} onClick={handleSavePlan} className="btn-primary btn-sm">
                   <Save className="h-3.5 w-3.5" />
                   {saving ? '...' : isKu ? 'پاشەکەوت' : 'Save'}
                 </button>
@@ -317,8 +317,8 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
               </div>
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="calm-input !text-xs" />
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-[#6B7974]">{isKu ? 'ئاو (L)' : 'Water (L)'}</span>
-                <input type="number" step="0.5" value={waterLiters} onChange={(e) => setWaterLiters(e.target.value)} className="calm-input !py-2" />
+                <span className="shrink-0 text-xs font-semibold text-[#6B7974]">{isKu ? 'ئاو (L)' : 'Water (L)'}</span>
+                <input type="number" step="0.5" value={waterLiters} onChange={(e) => setWaterLiters(e.target.value)} className="calm-input font-mono-num" />
               </div>
             </div>
 
@@ -352,14 +352,14 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
                 value={supplements}
                 onChange={(e) => setSupplements(e.target.value)}
                 placeholder={isKu ? 'تەواوکەرە خۆراکییەکان...' : 'Supplements...'}
-                className="calm-input !py-2 !text-xs"
+                className="calm-input !text-xs"
               />
               <textarea
                 rows={2}
                 value={coachNotes}
                 onChange={(e) => setCoachNotes(e.target.value)}
                 placeholder={isKu ? 'تێبینی و گۆڕینەوەی خۆراک...' : 'Nutrition notes & swaps...'}
-                className="calm-input !py-2 !text-xs"
+                className="calm-input !text-xs"
               />
             </div>
           </div>

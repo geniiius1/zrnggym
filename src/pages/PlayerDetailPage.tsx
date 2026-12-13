@@ -237,16 +237,17 @@ export const PlayerDetailPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setPdfOpen(true)} className="btn-primary !px-3.5 !py-2 !text-xs">
+            <button type="button" onClick={() => setPdfOpen(true)} className="btn-primary btn-sm">
               <FileDown className="h-3.5 w-3.5" /> {t.actions.exportPdf}
             </button>
-            <button type="button" onClick={() => setEditOpen(true)} className="btn-secondary !px-3.5 !py-2 !text-xs">
+            <button type="button" onClick={() => setEditOpen(true)} className="btn-secondary btn-sm">
               <Edit3 className="h-3.5 w-3.5" /> {t.players.editProfile}
             </button>
             <button
               type="button"
               onClick={() => void handleDeletePlayer()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
+              className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-xl border border-rose-200 text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
+              title={t.actions.delete}
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -290,14 +291,23 @@ export const PlayerDetailPage: React.FC = () => {
               {macroEst.tdee} · {macroEst.targetCalories} kcal
             </div>
           </div>
-          <div className="calm-surface p-3">
-            <div className="text-[11px] font-semibold text-[#6B7974]">
-              {t.players.questions25} · {t.players.bodyPhotos}
+          <button
+            type="button"
+            onClick={() => setTab('questions')}
+            className="calm-surface group cursor-pointer p-3 text-start transition hover:border-teal-600/40 hover:bg-teal-50/35 dark:hover:bg-teal-950/20"
+          >
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#6B7974]">
+              <span>
+                {t.players.questions25} · {t.players.bodyPhotos}
+              </span>
+              <span className="font-bold text-teal-700 opacity-85 group-hover:opacity-100 dark:text-teal-400">
+                {t.players.overview.open}
+              </span>
             </div>
             <div className="font-mono-num mt-0.5 text-sm font-extrabold text-[#17201D] dark:text-white">
               {answeredCount}/25 · {photos.length} {lang === 'ku' ? 'وێنە' : 'photos'}
             </div>
-          </div>
+          </button>
         </div>
 
         {player.medical_alert && (
@@ -444,6 +454,34 @@ export const PlayerDetailPage: React.FC = () => {
                     {t.players.overview.assignFood}
                   </button>
                 )}
+              </div>
+            </div>
+
+            <div className="calm-card p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-teal-700 uppercase dark:text-teal-400">
+                    <ClipboardList className="h-4 w-4" /> {t.players.questions25}
+                  </span>
+                  <p className="mt-1 text-xs text-[#6B7974]">
+                    {lang === 'ku'
+                      ? `${answeredCount} لە ٢٥ پرسیار وەڵام دراونەتەوە · پەیستی خێرای نامەی سۆشیاڵ میدیا بەردەستە`
+                      : `${answeredCount} of 25 intake questions answered · Smart Paste from social DM ready`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTab('questions')}
+                  className="btn-secondary btn-sm"
+                >
+                  {lang === 'ku' ? 'نووسین / بینینی ٢٥ پرسیار' : 'Answer / View 25 Questions'}
+                </button>
+              </div>
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#ECEFE9] dark:bg-white/[0.08]">
+                <div
+                  className="h-full rounded-full bg-teal-600 transition-all duration-300 dark:bg-teal-400"
+                  style={{ width: `${Math.min(100, Math.round((answeredCount / 25) * 100))}%` }}
+                />
               </div>
             </div>
           </div>

@@ -39,15 +39,15 @@ export const Modal: React.FC<ModalProps> = ({
       <div
         className={`animate-panel-in flex max-h-[92vh] w-full ${maxWidthClass} flex-col overflow-hidden rounded-3xl border border-[#E2E7E0] bg-[#FCFCFB] shadow-[0_24px_60px_-15px_rgba(15,25,20,0.22)] dark:border-white/10 dark:bg-[#191F1D]`}
       >
-        <div className="flex items-start justify-between border-b border-[#EAECE8] px-6 py-5 dark:border-white/[0.07]">
-          <div>
-            <h2 className="text-lg font-bold text-[#1C2522] dark:text-[#ECF1EF]">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-xs text-[#6B7974] dark:text-[#8E9C97]">{subtitle}</p>}
+        <div className="flex items-start justify-between gap-4 border-b border-[#EAECE8] px-6 pt-5 pb-4 dark:border-white/[0.07]">
+          <div className="min-w-0">
+            <h2 className="pt-0.5 text-lg leading-relaxed font-bold text-[#1C2522] dark:text-[#ECF1EF]">{title}</h2>
+            {subtitle && <p className="mt-1 text-xs leading-relaxed text-[#6B7974] dark:text-[#8E9C97]">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl p-2 text-[#7B8883] transition hover:bg-[#F0F3EE] hover:text-[#1C2522] dark:hover:bg-white/10 dark:hover:text-white"
+            className="shrink-0 cursor-pointer rounded-xl p-2 text-[#7B8883] transition hover:bg-[#F0F3EE] hover:text-[#1C2522] dark:hover:bg-white/10 dark:hover:text-white"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />

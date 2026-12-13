@@ -209,22 +209,14 @@ export const CoursesPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setSubTab('templates')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-            subTab === 'templates'
-              ? 'bg-teal-700 text-white shadow-xs dark:bg-teal-600'
-              : 'btn-secondary !px-4 !py-2 !text-xs'
-          }`}
+          className={subTab === 'templates' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}
         >
           {t.courses.templatesTab} ({templates.length})
         </button>
         <button
           type="button"
           onClick={() => setSubTab('exercises')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-            subTab === 'exercises'
-              ? 'bg-teal-700 text-white shadow-xs dark:bg-teal-600'
-              : 'btn-secondary !px-4 !py-2 !text-xs'
-          }`}
+          className={subTab === 'exercises' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}
         >
           {t.courses.exercisesTab} ({exercises.length})
         </button>
@@ -301,10 +293,10 @@ export const CoursesPage: React.FC = () => {
                   value={newExName}
                   onChange={(e) => setNewExName(e.target.value)}
                   placeholder={isKu ? 'ناوی ڕاهێنان...' : 'Exercise name'}
-                  className="calm-input !py-2 !text-xs"
+                  className="calm-input calm-input-sm"
                 />
               </div>
-              <select value={newExMuscle} onChange={(e) => setNewExMuscle(e.target.value)} className="calm-input !py-2 !text-xs">
+              <select value={newExMuscle} onChange={(e) => setNewExMuscle(e.target.value)} className="calm-input calm-input-sm">
                 {['Chest', 'Back', 'Shoulders', 'Legs', 'Glutes', 'Biceps', 'Triceps', 'Core', 'Cardio', 'Full Body'].map(
                   (m) => (
                     <option key={m} value={m}>
@@ -313,7 +305,7 @@ export const CoursesPage: React.FC = () => {
                   ),
                 )}
               </select>
-              <select value={newExEquip} onChange={(e) => setNewExEquip(e.target.value)} className="calm-input !py-2 !text-xs">
+              <select value={newExEquip} onChange={(e) => setNewExEquip(e.target.value)} className="calm-input calm-input-sm">
                 {['Barbell', 'Dumbbell', 'Machine', 'Cable', 'Bodyweight', 'Cardio', 'Other'].map((eq) => (
                   <option key={eq} value={eq}>
                     {translateEquipment(eq, lang)}
@@ -321,11 +313,11 @@ export const CoursesPage: React.FC = () => {
                 ))}
               </select>
               <div className="grid grid-cols-3 gap-1.5">
-                <input type="text" value={newExSets} onChange={(e) => setNewExSets(e.target.value)} placeholder={isKu ? 'سێت' : 'Sets'} className="calm-input !px-2 !py-2 text-center !text-xs" />
-                <input type="text" value={newExReps} onChange={(e) => setNewExReps(e.target.value)} placeholder={isKu ? 'دووبارە' : 'Reps'} className="calm-input !px-2 !py-2 text-center !text-xs" />
-                <input type="text" value={newExRest} onChange={(e) => setNewExRest(e.target.value)} placeholder={isKu ? 'پشوو' : 'Rest'} className="calm-input !px-2 !py-2 text-center !text-xs" />
+                <input type="text" value={newExSets} onChange={(e) => setNewExSets(e.target.value)} placeholder={isKu ? 'سێت' : 'Sets'} className="calm-input calm-input-sm font-mono-num !px-2 text-center" />
+                <input type="text" value={newExReps} onChange={(e) => setNewExReps(e.target.value)} placeholder={isKu ? 'دووبارە' : 'Reps'} className="calm-input calm-input-sm font-mono-num !px-2 text-center" />
+                <input type="text" value={newExRest} onChange={(e) => setNewExRest(e.target.value)} placeholder={isKu ? 'پشوو' : 'Rest'} className="calm-input calm-input-sm font-mono-num !px-2 text-center" />
               </div>
-              <button type="submit" className="btn-primary !py-2 !text-xs">
+              <button type="submit" className="btn-primary btn-sm">
                 <Plus className="h-3.5 w-3.5" /> {isKu ? 'زیادکردن' : 'Add Exercise'}
               </button>
             </div>
@@ -334,26 +326,26 @@ export const CoursesPage: React.FC = () => {
               value={newExCues}
               onChange={(e) => setNewExCues(e.target.value)}
               placeholder={isKu ? 'ڕێنمایی شێوازی جوڵە (ئارەزوومەندانە)...' : 'Optional form cues / instructions...'}
-              className="calm-input mt-2.5 !py-2 !text-xs"
+              className="calm-input calm-input-sm mt-2.5"
             />
           </form>
 
           <div className="calm-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAECE8] p-4 dark:border-white/[0.06]">
               <div className="relative min-w-[240px] flex-1">
-                <Search className="pointer-events-none absolute start-3 top-2.5 h-4 w-4 text-[#8B9893]" />
+                <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B9893]" />
                 <input
                   type="text"
                   value={exSearch}
                   onChange={(e) => setExSearch(e.target.value)}
                   placeholder={isKu ? 'گەڕان لە ڕاهێنانەکان...' : 'Search exercises...'}
-                  className="calm-input ps-9 pe-8 !py-2 !text-xs"
+                  className="calm-input calm-input-sm ps-9 pe-8"
                 />
                 {exSearch && (
                   <button
                     type="button"
                     onClick={() => setExSearch('')}
-                    className="absolute end-2 top-1.5 rounded p-1 text-[#7D8A85] hover:text-[#17201D]"
+                    className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#7D8A85] hover:text-[#17201D]"
                     aria-label="Clear exercise search"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -363,7 +355,7 @@ export const CoursesPage: React.FC = () => {
               <select
                 value={exMuscleFilter}
                 onChange={(e) => setExMuscleFilter(e.target.value)}
-                className="calm-input !w-auto !py-2 !text-xs font-semibold"
+                className="calm-input calm-input-sm !w-auto font-semibold"
               >
                 <option value="All">{isKu ? 'هەموو ماسولکەکان' : 'All Muscles'}</option>
                 {Array.from(new Set(exercises.map((e) => e.muscle_group))).map((m) => (

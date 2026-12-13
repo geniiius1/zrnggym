@@ -125,7 +125,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ onNavigate, onCopy25 }) => {
             <div className="min-w-0">
               <div className="truncate text-xs font-bold text-[#1C2522] dark:text-white">{admin?.full_name}</div>
               <div className="truncate text-[11px] text-[#6B7974] dark:text-[#8E9C97]">
-                {admin?.role === 'owner' ? t.roles.owner : t.roles.admin} · @{admin?.username}
+                {admin?.role === 'owner' ? t.roles.owner : t.roles.admin} · <span dir="ltr">@{admin?.username}</span>
               </div>
             </div>
           </div>
@@ -238,7 +238,11 @@ export const Layout: React.FC = () => {
 
             <div className="hidden truncate text-xs font-medium text-[#7D8A85] xl:block">
               {t.localDbLabel}
-              {gym.gymSocial ? <span className="ms-2">· {gym.gymSocial}</span> : null}
+              {gym.gymSocial ? (
+                <span className="ms-2">
+                  · <span dir="ltr">{gym.gymSocial}</span>
+                </span>
+              ) : null}
             </div>
           </div>
 
@@ -272,7 +276,7 @@ export const Layout: React.FC = () => {
             <button
               type="button"
               onClick={() => void handleCopy25Questions()}
-              className="btn-secondary hidden !px-3 !py-1.5 !text-xs sm:inline-flex"
+              className="btn-secondary btn-sm hidden sm:inline-flex"
             >
               <ClipboardCopy className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
               {t.actions.copy25Short}

@@ -204,9 +204,7 @@ export const SettingsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setSubTab('branding')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-            subTab === 'branding' ? 'bg-teal-700 text-white dark:bg-teal-600' : 'btn-secondary !px-4 !py-2 !text-xs'
-          }`}
+          className={subTab === 'branding' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}
         >
           <Building2 className="h-3.5 w-3.5" />
           {t.settings.tabBranding}
@@ -214,9 +212,7 @@ export const SettingsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setSubTab('questions')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-            subTab === 'questions' ? 'bg-teal-700 text-white dark:bg-teal-600' : 'btn-secondary !px-4 !py-2 !text-xs'
-          }`}
+          className={subTab === 'questions' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}
         >
           <ClipboardList className="h-3.5 w-3.5" />
           {t.settings.tabQuestions}
@@ -224,9 +220,7 @@ export const SettingsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setSubTab('backup')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-            subTab === 'backup' ? 'bg-teal-700 text-white dark:bg-teal-600' : 'btn-secondary !px-4 !py-2 !text-xs'
-          }`}
+          className={subTab === 'backup' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}
         >
           <Database className="h-3.5 w-3.5" />
           {t.settings.tabBackup}
@@ -261,7 +255,7 @@ export const SettingsPage: React.FC = () => {
 
           {isOwner && (
             <div className="mt-5 flex justify-end">
-              <button type="submit" disabled={savingBranding} className="btn-primary !px-5 !py-2 !text-xs">
+              <button type="submit" disabled={savingBranding} className="btn-primary btn-sm">
                 <Save className="h-3.5 w-3.5" />
                 {savingBranding ? t.actions.saving : t.settings.saveBranding}
               </button>
@@ -280,10 +274,10 @@ export const SettingsPage: React.FC = () => {
 
             {isOwner && (
               <div className="flex items-center gap-2">
-                <button type="button" onClick={handleResetQuestions} className="btn-secondary !px-3.5 !py-2 !text-xs">
+                <button type="button" onClick={handleResetQuestions} className="btn-secondary btn-sm">
                   <RotateCcw className="h-3.5 w-3.5" /> {t.settings.resetDefaults}
                 </button>
-                <button type="button" disabled={savingQs} onClick={handleSaveQuestions} className="btn-primary !px-4 !py-2 !text-xs">
+                <button type="button" disabled={savingQs} onClick={handleSaveQuestions} className="btn-primary btn-sm">
                   <Save className="h-3.5 w-3.5" />
                   {savingQs ? t.actions.saving : t.settings.saveQuestions}
                 </button>
@@ -293,9 +287,9 @@ export const SettingsPage: React.FC = () => {
 
           <div className="space-y-2.5">
             {questions.map((q, idx) => (
-              <div key={q.number} className="calm-surface grid grid-cols-1 gap-2 p-3 sm:grid-cols-12">
+              <div key={q.number} className="calm-surface grid grid-cols-1 gap-2 p-3 sm:grid-cols-12 sm:items-center">
                 <div className="flex items-center gap-2 sm:col-span-3">
-                  <span className="font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold text-white">
+                  <span className="font-mono-num flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-xs font-bold text-white">
                     {q.number}
                   </span>
                   <input
@@ -307,7 +301,7 @@ export const SettingsPage: React.FC = () => {
                         prev.map((item, i) => (i === idx ? { ...item, category: e.target.value } : item)),
                       )
                     }
-                    className="calm-input !py-1.5 !text-xs font-semibold disabled:opacity-60"
+                    className="calm-input calm-input-sm font-semibold disabled:opacity-60"
                   />
                 </div>
                 <div className="sm:col-span-5">
@@ -320,7 +314,7 @@ export const SettingsPage: React.FC = () => {
                         prev.map((item, i) => (i === idx ? { ...item, label: e.target.value } : item)),
                       )
                     }
-                    className="calm-input !py-1.5 !text-xs font-bold disabled:opacity-60"
+                    className="calm-input calm-input-sm font-bold disabled:opacity-60"
                   />
                 </div>
                 <div className="sm:col-span-4">
@@ -334,7 +328,7 @@ export const SettingsPage: React.FC = () => {
                       )
                     }
                     placeholder={isKu ? 'ڕوونکردنەوە...' : 'Hint...'}
-                    className="calm-input !py-1.5 !text-xs text-[#6B7974] disabled:opacity-60"
+                    className="calm-input calm-input-sm text-[#6B7974] disabled:opacity-60"
                   />
                 </div>
               </div>

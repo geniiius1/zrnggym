@@ -221,18 +221,14 @@ export const FoodPlansPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setSubTab('templates')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-            subTab === 'templates' ? 'bg-teal-700 text-white shadow-xs dark:bg-teal-600' : 'btn-secondary !px-4 !py-2 !text-xs'
-          }`}
+          className={subTab === 'templates' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}
         >
           {t.foodPlans.templatesTab} ({templates.length})
         </button>
         <button
           type="button"
           onClick={() => setSubTab('foods')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-            subTab === 'foods' ? 'bg-teal-700 text-white shadow-xs dark:bg-teal-600' : 'btn-secondary !px-4 !py-2 !text-xs'
-          }`}
+          className={subTab === 'foods' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}
         >
           {t.foodPlans.foodsTab} ({foods.length})
         </button>
@@ -316,24 +312,24 @@ export const FoodPlansPage: React.FC = () => {
                   value={newFoodName}
                   onChange={(e) => setNewFoodName(e.target.value)}
                   placeholder={isKu ? 'ناوی خواردن...' : 'Food name'}
-                  className="calm-input !py-2 !text-xs"
+                  className="calm-input calm-input-sm"
                 />
               </div>
-              <select value={newFoodCat} onChange={(e) => setNewFoodCat(e.target.value)} className="calm-input !py-2 !text-xs">
+              <select value={newFoodCat} onChange={(e) => setNewFoodCat(e.target.value)} className="calm-input calm-input-sm">
                 {['Protein', 'Carbs', 'Fats', 'Vegetables', 'Fruits', 'Dairy', 'Supplements', 'Meals'].map((c) => (
                   <option key={c} value={c}>
                     {translateFoodCategory(c, lang)}
                   </option>
                 ))}
               </select>
-              <input type="text" value={newFoodServing} onChange={(e) => setNewFoodServing(e.target.value)} placeholder="100g" className="calm-input !py-2 !text-xs" />
-              <input type="number" value={newFoodCal} onChange={(e) => setNewFoodCal(e.target.value)} placeholder={isKu ? 'کالۆری' : 'Kcal'} className="calm-input !py-2 !text-xs" />
-              <input type="number" step="0.5" value={newFoodPro} onChange={(e) => setNewFoodPro(e.target.value)} placeholder={isKu ? 'پرۆتین (گ)' : 'Prot (g)'} className="calm-input !py-2 !text-xs" />
-              <input type="number" step="0.5" value={newFoodCarb} onChange={(e) => setNewFoodCarb(e.target.value)} placeholder={isKu ? 'کارب (گ)' : 'Carb (g)'} className="calm-input !py-2 !text-xs" />
-              <input type="number" step="0.5" value={newFoodFat} onChange={(e) => setNewFoodFat(e.target.value)} placeholder={isKu ? 'چەوری (گ)' : 'Fat (g)'} className="calm-input !py-2 !text-xs" />
+              <input type="text" value={newFoodServing} onChange={(e) => setNewFoodServing(e.target.value)} placeholder="100g" className="calm-input calm-input-sm" />
+              <input type="number" value={newFoodCal} onChange={(e) => setNewFoodCal(e.target.value)} placeholder={isKu ? 'کالۆری' : 'Kcal'} className="calm-input calm-input-sm font-mono-num" />
+              <input type="number" step="0.5" value={newFoodPro} onChange={(e) => setNewFoodPro(e.target.value)} placeholder={isKu ? 'پرۆتین (گ)' : 'Prot (g)'} className="calm-input calm-input-sm font-mono-num" />
+              <input type="number" step="0.5" value={newFoodCarb} onChange={(e) => setNewFoodCarb(e.target.value)} placeholder={isKu ? 'کارب (گ)' : 'Carb (g)'} className="calm-input calm-input-sm font-mono-num" />
+              <input type="number" step="0.5" value={newFoodFat} onChange={(e) => setNewFoodFat(e.target.value)} placeholder={isKu ? 'چەوری (گ)' : 'Fat (g)'} className="calm-input calm-input-sm font-mono-num" />
             </div>
             <div className="mt-3 flex justify-end">
-              <button type="submit" className="btn-primary !px-4 !py-2 !text-xs">
+              <button type="submit" className="btn-primary btn-sm">
                 <Plus className="h-3.5 w-3.5" /> {isKu ? 'زیادکردنی خواردن' : 'Add Food Item'}
               </button>
             </div>
@@ -342,19 +338,19 @@ export const FoodPlansPage: React.FC = () => {
           <div className="calm-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAECE8] p-4 dark:border-white/[0.06]">
               <div className="relative min-w-[240px] flex-1">
-                <Search className="pointer-events-none absolute start-3 top-2.5 h-4 w-4 text-[#8B9893]" />
+                <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B9893]" />
                 <input
                   type="text"
                   value={foodSearch}
                   onChange={(e) => setFoodSearch(e.target.value)}
                   placeholder={isKu ? 'گەڕان لە خواردنەکان...' : 'Search foods...'}
-                  className="calm-input ps-9 pe-8 !py-2 !text-xs"
+                  className="calm-input calm-input-sm ps-9 pe-8"
                 />
                 {foodSearch && (
                   <button
                     type="button"
                     onClick={() => setFoodSearch('')}
-                    className="absolute end-2 top-1.5 rounded p-1 text-[#7D8A85] hover:text-[#17201D]"
+                    className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#7D8A85] hover:text-[#17201D]"
                     aria-label="Clear food search"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -364,7 +360,7 @@ export const FoodPlansPage: React.FC = () => {
               <select
                 value={foodCatFilter}
                 onChange={(e) => setFoodCatFilter(e.target.value)}
-                className="calm-input !w-auto !py-2 !text-xs font-semibold"
+                className="calm-input calm-input-sm !w-auto font-semibold"
               >
                 <option value="All">{isKu ? 'هەموو بەشەکان' : 'All Categories'}</option>
                 {Array.from(new Set(foods.map((f) => f.category))).map((c) => (
@@ -442,23 +438,23 @@ export const FoodPlansPage: React.FC = () => {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             <div>
               <label className="mb-1 block text-xs font-semibold">{isKu ? 'کالۆری' : 'Kcal'}</label>
-              <input type="number" value={tplCalories} onChange={(e) => setTplCalories(e.target.value)} className="calm-input !py-2 !text-xs" />
+              <input type="number" value={tplCalories} onChange={(e) => setTplCalories(e.target.value)} className="calm-input calm-input-sm font-mono-num" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold">{isKu ? 'پرۆتین (گ)' : 'Protein (g)'}</label>
-              <input type="number" value={tplProtein} onChange={(e) => setTplProtein(e.target.value)} className="calm-input !py-2 !text-xs" />
+              <input type="number" value={tplProtein} onChange={(e) => setTplProtein(e.target.value)} className="calm-input calm-input-sm font-mono-num" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold">{isKu ? 'کارب (گ)' : 'Carbs (g)'}</label>
-              <input type="number" value={tplCarbs} onChange={(e) => setTplCarbs(e.target.value)} className="calm-input !py-2 !text-xs" />
+              <input type="number" value={tplCarbs} onChange={(e) => setTplCarbs(e.target.value)} className="calm-input calm-input-sm font-mono-num" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold">{isKu ? 'چەوری (گ)' : 'Fats (g)'}</label>
-              <input type="number" value={tplFats} onChange={(e) => setTplFats(e.target.value)} className="calm-input !py-2 !text-xs" />
+              <input type="number" value={tplFats} onChange={(e) => setTplFats(e.target.value)} className="calm-input calm-input-sm font-mono-num" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold">{isKu ? 'ئاو (لیتر)' : 'Water (L)'}</label>
-              <input type="number" step="0.5" value={tplWater} onChange={(e) => setTplWater(e.target.value)} className="calm-input !py-2 !text-xs" />
+              <input type="number" step="0.5" value={tplWater} onChange={(e) => setTplWater(e.target.value)} className="calm-input calm-input-sm font-mono-num" />
             </div>
           </div>
 

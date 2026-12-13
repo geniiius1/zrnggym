@@ -131,14 +131,14 @@ export const QuestionsTab: React.FC<QuestionsTabProps> = ({ playerId, initialAns
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={handleCopyQuestions} className="btn-secondary !px-3.5 !py-2 !text-xs">
+            <button type="button" onClick={handleCopyQuestions} className="btn-secondary btn-sm">
               <ClipboardCopy className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
               {t.actions.copy25Short}
             </button>
             <button
               type="button"
               onClick={() => setSmartPasteOpen(true)}
-              className="btn-secondary !border-sky-200 !bg-sky-50/70 !px-3.5 !py-2 !text-xs !text-sky-800 dark:!border-sky-800/60 dark:!bg-sky-950/40 dark:!text-sky-300"
+              className="btn-secondary btn-sm !border-sky-200 !bg-sky-50/70 !text-sky-800 dark:!border-sky-800/60 dark:!bg-sky-950/40 dark:!text-sky-300"
             >
               <Sparkles className="h-3.5 w-3.5" />
               {isKu ? 'هێنانی خێرا' : 'Smart Paste'}
@@ -147,7 +147,7 @@ export const QuestionsTab: React.FC<QuestionsTabProps> = ({ playerId, initialAns
               type="button"
               disabled={saving}
               onClick={() => void handleSaveAll()}
-              className="btn-primary !px-4 !py-2 !text-xs"
+              className="btn-primary btn-sm"
             >
               <Save className="h-3.5 w-3.5" />
               {saving ? t.actions.saving : dirty ? `${t.actions.save}*` : t.actions.save}
@@ -245,7 +245,7 @@ export const QuestionsTab: React.FC<QuestionsTabProps> = ({ playerId, initialAns
                 value={item.answer}
                 onChange={(e) => updateAnswer(item.question_number, e.target.value)}
                 placeholder={isKu ? 'وەڵام...' : 'Answer...'}
-                className="calm-input !py-2"
+                className="calm-input"
               />
             </div>
           ))}
@@ -261,7 +261,7 @@ export const QuestionsTab: React.FC<QuestionsTabProps> = ({ playerId, initialAns
             type="button"
             disabled={saving}
             onClick={() => void handleSaveAll()}
-            className="btn-primary !px-4 !py-1.5 !text-xs"
+            className="btn-primary btn-sm"
           >
             <Save className="h-3.5 w-3.5" />
             {saving ? t.actions.saving : t.actions.save}

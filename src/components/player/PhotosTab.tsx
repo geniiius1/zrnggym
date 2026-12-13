@@ -133,7 +133,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-12 lg:items-center">
           <label
             onDragOver={(e) => {
               e.preventDefault();
@@ -145,7 +145,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
               setDragActive(false);
               if (e.dataTransfer.files?.length) acceptFiles(e.dataTransfer.files);
             }}
-            className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-3 text-xs font-semibold transition lg:col-span-4 ${
+            className={`flex h-[36px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed px-3 text-xs font-semibold transition lg:col-span-4 ${
               dragActive
                 ? 'border-teal-600 bg-teal-50/70 text-teal-800 dark:bg-teal-950/50 dark:text-teal-200'
                 : 'border-[#CFD7CD] bg-[#F6F8F5] text-[#2A3531] hover:border-teal-600 dark:border-white/15 dark:bg-white/[0.03] dark:text-white'
@@ -171,7 +171,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
             />
           </label>
 
-          <select value={pose} onChange={(e) => setPose(e.target.value)} className="calm-input !py-2 !text-xs lg:col-span-2">
+          <select value={pose} onChange={(e) => setPose(e.target.value)} className="calm-input calm-input-sm lg:col-span-2">
             <option value="Front">{translatePose('Front', lang)}</option>
             <option value="Back">{translatePose('Back', lang)}</option>
             <option value="Left Side">{translatePose('Left Side', lang)}</option>
@@ -185,7 +185,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
             type="date"
             value={takenDate}
             onChange={(e) => setTakenDate(e.target.value)}
-            className="calm-input !py-2 !text-xs lg:col-span-2"
+            className="calm-input calm-input-sm lg:col-span-2"
           />
 
           <input
@@ -194,7 +194,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
             value={weightKg}
             onChange={(e) => setWeightKg(e.target.value)}
             placeholder={isKu ? 'کێش (kg)' : 'Weight (kg)'}
-            className="calm-input !py-2 !text-xs lg:col-span-1"
+            className="calm-input calm-input-sm lg:col-span-1"
           />
 
           <input
@@ -202,10 +202,10 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder={isKu ? 'تێبینی...' : 'Note...'}
-            className="calm-input !py-2 !text-xs lg:col-span-2"
+            className="calm-input calm-input-sm lg:col-span-2"
           />
 
-          <button type="submit" disabled={uploading} className="btn-primary !py-2 !text-xs lg:col-span-1">
+          <button type="submit" disabled={uploading} className="btn-primary btn-sm lg:col-span-1">
             <Upload className="h-3.5 w-3.5" />
             {uploading ? '...' : isKu ? 'بارکردن' : 'Add'}
           </button>
@@ -251,7 +251,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
                   <select
                     value={side.selected.id}
                     onChange={(e) => side.onChange(Number(e.target.value))}
-                    className="calm-input !w-auto !px-2.5 !py-1 !text-xs"
+                    className="calm-input calm-input-sm !w-auto"
                   >
                     {photos.map((p) => (
                       <option key={p.id} value={p.id}>

@@ -153,7 +153,7 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
 
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <select value={noteCategory} onChange={(e) => setNoteCategory(e.target.value)} className="calm-input !py-2 !text-xs">
+              <select value={noteCategory} onChange={(e) => setNoteCategory(e.target.value)} className="calm-input calm-input-sm">
                 <option value="General">{isKu ? 'گشتی' : 'General'}</option>
                 <option value="Check-in">{isKu ? 'پشکنین' : 'Check-in'}</option>
                 <option value="Injury / Health">{isKu ? 'پێکان / تەندروستی' : 'Injury / Health'}</option>
@@ -167,7 +167,7 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
                 value={noteTitle}
                 onChange={(e) => setNoteTitle(e.target.value)}
                 placeholder={isKu ? 'سەردێڕ (ئارەزوومەندانە)' : 'Title (optional)'}
-                className="calm-input !py-2 !text-xs"
+                className="calm-input calm-input-sm"
               />
             </div>
 
@@ -191,7 +191,7 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
                 {isKu ? 'جێگیرکردن لە سەرەوە' : 'Pin to top'}
               </label>
 
-              <button type="submit" disabled={savingNote} className="btn-primary !px-4 !py-2 !text-xs">
+              <button type="submit" disabled={savingNote} className="btn-primary btn-sm">
                 <Plus className="h-3.5 w-3.5" />
                 {savingNote ? '...' : isKu ? 'زیادکردن' : 'Add Note'}
               </button>
@@ -270,7 +270,7 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
             <button
               type="button"
               onClick={() => setCheckinFormOpen((prev) => !prev)}
-              className="btn-primary !px-3.5 !py-1.5 !text-xs"
+              className="btn-primary btn-sm"
             >
               {checkinFormOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
               {isKu ? 'تۆمارکردنی پێوانە' : 'Log Check-In'}
@@ -280,17 +280,17 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
           {checkinFormOpen && (
             <form onSubmit={handleAddCheckin} className="calm-surface mb-4 space-y-3 p-4">
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                <input type="date" value={checkinDate} onChange={(e) => setCheckinDate(e.target.value)} className="calm-input !px-2.5 !py-1.5 !text-xs" />
-                <input type="number" step="0.1" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} placeholder={isKu ? 'کێش (kg)' : 'Weight (kg)'} className="calm-input !px-2.5 !py-1.5 !text-xs" />
-                <input type="number" step="0.1" value={bodyFatPct} onChange={(e) => setBodyFatPct(e.target.value)} placeholder={isKu ? 'چەوری %' : 'BF%'} className="calm-input !px-2.5 !py-1.5 !text-xs" />
-                <input type="number" step="0.5" value={waistCm} onChange={(e) => setWaistCm(e.target.value)} placeholder={isKu ? 'کەمەر (cm)' : 'Waist (cm)'} className="calm-input !px-2.5 !py-1.5 !text-xs" />
-                <input type="number" step="0.5" value={chestCm} onChange={(e) => setChestCm(e.target.value)} placeholder={isKu ? 'سنگ (cm)' : 'Chest (cm)'} className="calm-input !px-2.5 !py-1.5 !text-xs" />
-                <input type="number" step="0.5" value={armsCm} onChange={(e) => setArmsCm(e.target.value)} placeholder={isKu ? 'باسک (cm)' : 'Arms (cm)'} className="calm-input !px-2.5 !py-1.5 !text-xs" />
+                <input type="date" value={checkinDate} onChange={(e) => setCheckinDate(e.target.value)} className="calm-input calm-input-sm" />
+                <input type="number" step="0.1" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} placeholder={isKu ? 'کێش (kg)' : 'Weight (kg)'} className="calm-input calm-input-sm" />
+                <input type="number" step="0.1" value={bodyFatPct} onChange={(e) => setBodyFatPct(e.target.value)} placeholder={isKu ? 'چەوری %' : 'BF%'} className="calm-input calm-input-sm" />
+                <input type="number" step="0.5" value={waistCm} onChange={(e) => setWaistCm(e.target.value)} placeholder={isKu ? 'کەمەر (cm)' : 'Waist (cm)'} className="calm-input calm-input-sm" />
+                <input type="number" step="0.5" value={chestCm} onChange={(e) => setChestCm(e.target.value)} placeholder={isKu ? 'سنگ (cm)' : 'Chest (cm)'} className="calm-input calm-input-sm" />
+                <input type="number" step="0.5" value={armsCm} onChange={(e) => setArmsCm(e.target.value)} placeholder={isKu ? 'باسک (cm)' : 'Arms (cm)'} className="calm-input calm-input-sm" />
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <input type="number" min={1} max={10} value={adherenceScore} onChange={(e) => setAdherenceScore(e.target.value)} className="calm-input w-20 !px-2.5 !py-1.5 !text-xs" title="1-10" />
-                <input type="text" value={checkinNotes} onChange={(e) => setCheckinNotes(e.target.value)} placeholder={isKu ? 'تێبینی...' : 'Check-in note...'} className="calm-input flex-1 !px-3 !py-1.5 !text-xs" />
-                <button type="submit" disabled={savingCheckin} className="btn-primary !px-4 !py-1.5 !text-xs">
+                <input type="number" min={1} max={10} value={adherenceScore} onChange={(e) => setAdherenceScore(e.target.value)} className="calm-input calm-input-sm w-20 font-mono-num" title="1-10" />
+                <input type="text" value={checkinNotes} onChange={(e) => setCheckinNotes(e.target.value)} placeholder={isKu ? 'تێبینی...' : 'Check-in note...'} className="calm-input calm-input-sm flex-1" />
+                <button type="submit" disabled={savingCheckin} className="btn-primary btn-sm">
                   {savingCheckin ? '...' : isKu ? 'پاشەکەوت' : 'Save'}
                 </button>
               </div>

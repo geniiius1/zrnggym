@@ -195,7 +195,7 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
             <select
               value={selectedTemplateId}
               onChange={(e) => setSelectedTemplateId(e.target.value)}
-              className="calm-input !w-auto !py-2 !text-xs font-semibold"
+              className="calm-input calm-input-sm !w-auto font-semibold"
             >
               {templates.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -207,7 +207,7 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
               type="button"
               disabled={saving || !selectedTemplateId}
               onClick={handleAssignFromTemplate}
-              className="btn-primary !px-3.5 !py-2 !text-xs"
+              className="btn-primary btn-sm"
             >
               <Sparkles className="h-3.5 w-3.5" /> {isKu ? 'بەکارهێنانی نموونە' : 'Apply Template'}
             </button>
@@ -215,7 +215,7 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
               type="button"
               disabled={saving}
               onClick={handleCreateCustomBlank}
-              className="btn-secondary !px-3.5 !py-2 !text-xs"
+              className="btn-secondary btn-sm"
             >
               <Plus className="h-3.5 w-3.5" /> {isKu ? 'نوێ' : 'New'}
             </button>
@@ -262,18 +262,18 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
               )}
 
               <div className="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={() => setPrintOpen(true)} className="btn-secondary !px-3.5 !py-2 !text-xs">
+                <button type="button" onClick={() => setPrintOpen(true)} className="btn-secondary btn-sm">
                   <Printer className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
                   {isKu ? 'PDF / کۆپی' : 'PDF / Copy'}
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleDeleteCourse(currentCourse.id)}
-                  className="cursor-pointer rounded-xl border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
+                  className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-xl border border-rose-200 text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
-                <button type="button" disabled={saving} onClick={handleSaveCourse} className="btn-primary !px-4 !py-2 !text-xs">
+                <button type="button" disabled={saving} onClick={handleSaveCourse} className="btn-primary btn-sm">
                   <Save className="h-3.5 w-3.5" />
                   {saving ? '...' : isKu ? 'پاشەکەوت' : 'Save'}
                 </button>
@@ -287,12 +287,12 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
               <input type="text" value={goal} onChange={(e) => setGoal(e.target.value)} placeholder={isKu ? 'ئامانج' : 'Goal'} className="calm-input" />
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="calm-input" />
               <div className="grid grid-cols-2 gap-2">
-                <select value={level} onChange={(e) => setLevel(e.target.value)} className="calm-input !px-2 !text-xs">
+                <select value={level} onChange={(e) => setLevel(e.target.value)} className="calm-input !text-xs">
                   <option value="Beginner">{isKu ? 'سەرەتایی' : 'Beginner'}</option>
                   <option value="Intermediate">{isKu ? 'مامناوەند' : 'Intermediate'}</option>
                   <option value="Advanced">{isKu ? 'پێشکەوتوو' : 'Advanced'}</option>
                 </select>
-                <input type="number" value={durationWeeks} onChange={(e) => setDurationWeeks(e.target.value)} className="calm-input !px-2.5" title="Weeks" />
+                <input type="number" value={durationWeeks} onChange={(e) => setDurationWeeks(e.target.value)} className="calm-input font-mono-num" title="Weeks" />
               </div>
             </div>
 
@@ -302,14 +302,14 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
                 value={cardioNotes}
                 onChange={(e) => setCardioNotes(e.target.value)}
                 placeholder={isKu ? 'ڕێنمایی کاردیۆ...' : 'Cardio & steps...'}
-                className="calm-input !py-2 !text-xs"
+                className="calm-input !text-xs"
               />
               <textarea
                 rows={2}
                 value={coachNotes}
                 onChange={(e) => setCoachNotes(e.target.value)}
                 placeholder={isKu ? 'تێبینی ڕاهێنەر...' : 'Coach notes...'}
-                className="calm-input !py-2 !text-xs"
+                className="calm-input !text-xs"
               />
             </div>
           </div>
