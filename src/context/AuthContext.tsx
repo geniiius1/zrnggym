@@ -100,9 +100,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [lang, setLangState] = useState<Language>(() => {
     try {
       const saved = localStorage.getItem('zrng_lang');
-      return saved === 'ku' ? 'ku' : 'en';
+      return saved === 'en' ? 'en' : 'ku';
     } catch {
-      return 'en';
+      return 'ku';
     }
   });
 
