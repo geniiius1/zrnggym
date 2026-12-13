@@ -5,7 +5,13 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import multer from 'multer';
 import { DATA_DIR, DEMO_MODE, PORT, TRUST_PROXY } from './config';
 import { getDb, getSetting } from './db/database';
-import { seedDemoData, seedKurdishSamplePlayers, seedLibraryData } from './db/seed';
+import {
+  assignOrphanSeededRecords,
+  ensureDefaultAdmin,
+  seedDemoData,
+  seedKurdishSamplePlayers,
+  seedLibraryData,
+} from './db/seed';
 import adminsRouter from './routes/admins';
 import authRouter from './routes/auth';
 import coursesRouter from './routes/courses';
@@ -54,13 +60,17 @@ app.use((req, res, next) => {
   next();
 });
 
-// Initialize SQLite database, libraries, and fixed starter players (plus demo accounts in DEMO_MODE)
+// Initialize SQLite database, default admin account, libraries, and starter players
 const db = getDb();
 seedLibraryData(db);
 if (DEMO_MODE) {
   seedDemoData(db, false);
-} else if (getSetting(db, 'seeded_kurdish_7', '') !== 'true') {
-  seedKurdishSamplePlayers(db);
+} else {
+  const defaultOwnerId = ensureDefaultAdmin(db);
+  if (getSetting(db, 'seeded_kurdish_7', '') !== 'true') {
+    seedKurdishSamplePlayers(db, defaultOwnerId);
+  }
+  assignOrphanSeededRecords(db, defaultOwnerId);
 }
 
 // Health check

@@ -624,6 +624,25 @@ function writeSeededAvatar(
   db.prepare(`UPDATE ${table} SET avatar_filename = ?, avatar_mime = 'image/svg+xml' WHERE id = ?`).run(relPath, id);
 }
 
+export function ensureDefaultAdmin(db: DatabaseSync): number {
+  const existing = db
+    .prepare("SELECT id FROM admins ORDER BY CASE WHEN role = 'owner' THEN 0 ELSE 1 END, id ASC LIMIT 1")
+    .get() as { id: number } | undefined;
+  if (existing) return existing.id;
+
+  const ownerId = Number(
+    db
+      .prepare(
+        `INSERT INTO admins (full_name, username, email, password_hash, role, specialty, is_active)
+         VALUES (?, ?, ?, ?, 'owner', ?, 1)`,
+      )
+      .run('Karwan Azad', 'admin', 'admin@zrnggym.local', hashPassword('admin123'), 'Gym Owner & Head Coach')
+      .lastInsertRowid,
+  );
+  writeSeededAvatar(db, 'admins', ownerId, 'Karwan Azad', '#14b8a6', 'male');
+  return ownerId;
+}
+
 export function seedDemoData(db: DatabaseSync, forceReset = false): void {
   seedLibraryData(db);
 
@@ -662,7 +681,7 @@ export function seedDemoData(db: DatabaseSync, forceReset = false): void {
     return;
   }
 
-  // Create Owner & Coach Admin accounts for demo
+  // Create Owner (admin / admin123) & Coach Admin accounts for demo
   const insertAdmin = db.prepare(
     `INSERT INTO admins (full_name, username, email, password_hash, role, specialty, is_active)
      VALUES (?, ?, ?, ?, ?, ?, 1)`,
@@ -670,9 +689,9 @@ export function seedDemoData(db: DatabaseSync, forceReset = false): void {
   const ownerId = Number(
     insertAdmin.run(
       'Karwan Azad',
-      'owner',
-      'owner@zrnggym.local',
-      hashPassword('zrng2026'),
+      'admin',
+      'admin@zrnggym.local',
+      hashPassword('admin123'),
       'owner',
       'Head Strength & Transformation Coach',
     ).lastInsertRowid,

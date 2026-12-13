@@ -139,12 +139,12 @@ export const LoginPage: React.FC = () => {
               <button
                 type="button"
                 disabled={loading}
-                onClick={() => void performLogin('owner', 'zrng2026')}
+                onClick={() => void performLogin('admin', 'admin123')}
                 className="cursor-pointer rounded-2xl border border-amber-300/70 bg-white px-3.5 py-3 text-start shadow-2xs transition hover:border-teal-600 hover:bg-teal-50/40 dark:border-white/10 dark:bg-[#191F1D] dark:hover:border-teal-500"
               >
                 <div className="text-xs font-bold text-teal-800 dark:text-teal-300">{t.auth.oneClickOwner}</div>
                 <div className="font-mono-num mt-0.5 text-[11px] text-[#6B7974]" dir="ltr">
-                  owner / zrng2026
+                  admin / admin123
                 </div>
               </button>
               <button
