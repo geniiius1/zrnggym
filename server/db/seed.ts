@@ -655,7 +655,7 @@ export function seedDemoData(db: DatabaseSync, forceReset = false): void {
 
   const adminCount = (db.prepare('SELECT COUNT(*) AS cnt FROM admins').get() as { cnt: number }).cnt;
   const playerCount = (db.prepare('SELECT COUNT(*) AS cnt FROM players').get() as { cnt: number }).cnt;
-  if (!forceReset && (adminCount > 0 || playerCount > 0)) {
+  if (!forceReset && adminCount > 0) {
     if (getSetting(db, 'seeded_kurdish_7', '') !== 'true') {
       seedKurdishSamplePlayers(db);
     }
@@ -689,6 +689,15 @@ export function seedDemoData(db: DatabaseSync, forceReset = false): void {
   );
   writeSeededAvatar(db, 'admins', ownerId, 'Karwan Azad', '#14b8a6', 'male');
   writeSeededAvatar(db, 'admins', coachId, 'Sara Nouri', '#ec4899', 'female');
+
+  if (!forceReset && playerCount > 0) {
+    assignOrphanSeededRecords(db, ownerId);
+    if (getSetting(db, 'seeded_kurdish_7', '') !== 'true') {
+      seedKurdishSamplePlayers(db, ownerId);
+    }
+    setSetting(db, 'seeded_demo', 'true');
+    return;
+  }
 
   // Pull templates for assignment
   const upperLower = db.prepare('SELECT * FROM course_templates ORDER BY id ASC LIMIT 1').get() as

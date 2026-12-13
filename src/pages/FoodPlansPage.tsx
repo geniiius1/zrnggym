@@ -85,9 +85,9 @@ export const FoodPlansPage: React.FC = () => {
     setTplSupplements('');
     setTplDescription('');
     setTplMeals([
-      { mealNumber: 1, name: 'Meal 1: Breakfast', timeHint: '08:00 AM', notes: '', items: [] },
-      { mealNumber: 2, name: 'Meal 2: Lunch', timeHint: '01:00 PM', notes: '', items: [] },
-      { mealNumber: 3, name: 'Meal 3: Dinner', timeHint: '08:00 PM', notes: '', items: [] },
+      { mealNumber: 1, name: isKu ? 'ژەمی ١: نانی بەیانی' : 'Meal 1: Breakfast', timeHint: '08:00 AM', notes: '', items: [] },
+      { mealNumber: 2, name: isKu ? 'ژەمی ٢: نانی نیوەڕۆ' : 'Meal 2: Lunch', timeHint: '01:00 PM', notes: '', items: [] },
+      { mealNumber: 3, name: isKu ? 'ژەمی ٣: نانی ئێوارە' : 'Meal 3: Dinner', timeHint: '08:00 PM', notes: '', items: [] },
     ]);
     setTplModalOpen(true);
   };
@@ -283,13 +283,13 @@ export const FoodPlansPage: React.FC = () => {
                 </div>
 
                 <div className="mt-5 flex items-center justify-between border-t border-[#EAECE8] pt-3.5 dark:border-white/[0.06]">
-                  <button type="button" onClick={() => openEditTemplate(tpl)} className="btn-primary !px-3.5 !py-1.5 !text-xs">
+                  <button type="button" onClick={() => openEditTemplate(tpl)} className="btn-primary btn-sm">
                     <Edit3 className="h-3.5 w-3.5" /> {isKu ? 'دەستکاری نموونە' : 'Edit Template'}
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleDeleteTemplate(tpl.id)}
-                    className="rounded-xl p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                    className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-xl text-rose-600 transition hover:bg-rose-50 dark:hover:bg-rose-950/40"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

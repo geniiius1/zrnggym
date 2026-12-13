@@ -60,7 +60,16 @@ export function parseCookies(cookieHeader: string | undefined): Record<string, s
   return cookies;
 }
 
-export function createSessionForAdmin(res: Response, adminId: number): void {
+function isSecureRequest(req?: Request): boolean {
+  if (!req) return TRUST_PROXY;
+  if (req.secure) return true;
+  if (TRUST_PROXY && String(req.headers['x-forwarded-proto'] || '').toLowerCase() === 'https') {
+    return true;
+  }
+  return false;
+}
+
+export function createSessionForAdmin(res: Response, adminId: number, req?: Request): void {
   const db = getDb();
   const rawToken = crypto.randomBytes(32).toString('hex');
   const tokenHash = hashToken(rawToken);
@@ -77,7 +86,7 @@ export function createSessionForAdmin(res: Response, adminId: number): void {
   res.cookie(SESSION_COOKIE_NAME, rawToken, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: TRUST_PROXY,
+    secure: isSecureRequest(req),
     maxAge: SESSION_TTL_DAYS * 24 * 60 * 60 * 1000,
     path: '/',
   });
@@ -90,7 +99,12 @@ export function clearSession(req: Request, res: Response): void {
     const db = getDb();
     db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hashToken(rawToken));
   }
-  res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
+  res.clearCookie(SESSION_COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: isSecureRequest(req),
+    path: '/',
+  });
 }
 
 export function resolveSessionAdmin(req: Request): AuthAdmin | null {

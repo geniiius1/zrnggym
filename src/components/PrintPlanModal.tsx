@@ -67,8 +67,10 @@ export const PrintPlanModal: React.FC<PrintPlanModalProps> = ({
           <div className="text-xl font-extrabold tracking-tight text-slate-900">{gym.gymName}</div>
           <div className="text-xs text-slate-500">{gym.gymTagline}</div>
           {(gym.gymSocial || gym.gymPhone) && (
-            <div className="mt-1 text-[11px] text-slate-500">
-              {[gym.gymSocial, gym.gymPhone, gym.gymAddress].filter(Boolean).join(' · ')}
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+              {gym.gymSocial && <span dir="ltr">{gym.gymSocial}</span>}
+              {gym.gymPhone && <span dir="ltr">· {gym.gymPhone}</span>}
+              {gym.gymAddress && <span>· {gym.gymAddress}</span>}
             </div>
           )}
         </div>
@@ -84,7 +86,7 @@ export const PrintPlanModal: React.FC<PrintPlanModalProps> = ({
           </div>
           <div className="mt-1.5 text-xs text-slate-600">
             {isKu ? 'دەستپێک:' : 'Start Date:'}{' '}
-            <strong>{formatDateShort(type === 'course' ? course?.start_date : foodPlan?.start_date)}</strong>
+            <strong>{formatDateShort(type === 'course' ? course?.start_date : foodPlan?.start_date, lang)}</strong>
           </div>
         </div>
       </div>
@@ -112,7 +114,7 @@ export const PrintPlanModal: React.FC<PrintPlanModalProps> = ({
           <div className="font-bold text-slate-900">
             {(type === 'course' ? course?.created_by_name : foodPlan?.created_by_name) ||
               player.assigned_coach_name ||
-              'Head Coach'}
+              (isKu ? 'ڕاهێنەری سەرەکی' : 'Head Coach')}
           </div>
         </div>
       </div>
@@ -163,7 +165,12 @@ export const PrintPlanModal: React.FC<PrintPlanModalProps> = ({
                       <td className="font-mono-num px-3 py-2 font-bold">{ex.reps}</td>
                       <td className="font-mono-num px-3 py-2">{ex.rest}</td>
                       <td className="px-3 py-2 text-[11px] text-slate-600">
-                        {[ex.tempo ? `Tempo ${ex.tempo}` : '', ex.notes].filter(Boolean).join(' · ') || '-'}
+                        {[
+                          ex.tempo ? `${isKu ? 'خێرایی' : 'Tempo'} ${ex.tempo}` : '',
+                          ex.notes,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ') || '-'}
                       </td>
                     </tr>
                   ))}
@@ -300,12 +307,12 @@ export const PrintPlanModal: React.FC<PrintPlanModalProps> = ({
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <button type="button" onClick={handleCopyText} className="btn-secondary !px-4 !py-2 !text-xs">
-              <ClipboardCopy className="h-4 w-4 text-teal-700" />
+            <button type="button" onClick={handleCopyText} className="btn-secondary btn-sm">
+              <ClipboardCopy className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
               {isKu ? 'کۆپیکردن بۆ واتسئەپ / ئینستاگرام' : 'Copy for WhatsApp / Instagram'}
             </button>
-            <button type="button" onClick={handlePrint} className="btn-primary !px-4 !py-2 !text-xs">
-              <Printer className="h-4 w-4" />
+            <button type="button" onClick={handlePrint} className="btn-primary btn-sm">
+              <Printer className="h-3.5 w-3.5" />
               {isKu ? 'پرینت / پاشەکەوت وەک PDF' : 'Print / Save PDF'}
             </button>
           </div>

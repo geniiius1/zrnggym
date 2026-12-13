@@ -352,7 +352,14 @@ export const PlayersPage: React.FC = () => {
                         <div className="font-mono-num text-xs font-bold text-[#7D8A85]">{p.player_code}</div>
                         <h3 className="truncate text-base font-bold text-[#17201D] dark:text-white">{p.full_name}</h3>
                         <div className="truncate text-xs text-[#6B7974]">
-                          {p.social_platform} {p.social_handle ? `· ${p.social_handle}` : ''}
+                          {p.social_platform}{' '}
+                          {p.social_handle ? (
+                            <>
+                              · <span dir="ltr">{p.social_handle}</span>
+                            </>
+                          ) : (
+                            ''
+                          )}
                         </div>
                       </div>
                     </div>
@@ -379,7 +386,7 @@ export const PlayersPage: React.FC = () => {
                   <GoalBadge goal={p.goal} />
                   <div className="text-[#6B7974]">
                     {p.answered_count || 0}/25 · {p.photos_count || 0} {lang === 'ku' ? 'وێنە' : 'photos'} ·{' '}
-                    {formatDateShort(p.joined_at)}
+                    {formatDateShort(p.joined_at, lang)}
                   </div>
                 </div>
               </Link>

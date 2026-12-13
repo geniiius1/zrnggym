@@ -91,9 +91,10 @@ export const LoginPage: React.FC = () => {
                 {t.auth.adminUsername}
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-[#8B9893]" />
+                <User className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B9893]" />
                 <input
                   type="text"
+                  dir="ltr"
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -108,9 +109,10 @@ export const LoginPage: React.FC = () => {
                 {t.auth.password}
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-[#8B9893]" />
+                <Lock className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B9893]" />
                 <input
                   type="password"
+                  dir="ltr"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -120,7 +122,7 @@ export const LoginPage: React.FC = () => {
               </div>
             </div>
 
-            <button type="submit" disabled={loading} className="btn-primary w-full py-3">
+            <button type="submit" disabled={loading} className="btn-primary w-full">
               {loading ? t.auth.signingIn : t.auth.signInBtn}
             </button>
           </form>

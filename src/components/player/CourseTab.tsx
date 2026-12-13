@@ -107,7 +107,7 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
     try {
       const firstName = player.full_name.split(/\s+/)[0] || player.full_name;
       const res = await api.post<{ course: PlayerCourse }>(`/api/courses/player/${player.id}`, {
-        title: `${firstName} · Custom Course`,
+        title: `${firstName} · ${isKu ? 'کۆرسی تایبەت' : 'Custom Course'}`,
         goal: player.goal,
         level: 'Intermediate',
         daysPerWeek: 3,
@@ -115,9 +115,9 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
         days: [
           {
             dayNumber: 1,
-            title: 'Day 1: Training Session',
+            title: isKu ? 'ڕۆژی ١: ڕاهێنان' : 'Day 1: Training Session',
             focus: '',
-            warmup: '5 min cardio + mobility',
+            warmup: isKu ? '٥ خولەک کاردیۆ و گەرمکردن' : '5 min cardio + mobility',
             exercises: [],
           },
         ],
@@ -236,7 +236,7 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
                 }`}
               >
                 {c.is_active === 1 && <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" />}
-                {c.title} · {formatDateShort(c.start_date)}
+                {c.title} · {formatDateShort(c.start_date, lang)}
               </button>
             ))}
           </div>
@@ -256,7 +256,7 @@ export const CourseTab: React.FC<CourseTabProps> = ({ player, courses, onUpdated
                   {isKu ? 'چالاک' : 'Active'}
                 </span>
               ) : (
-                <button type="button" onClick={() => void handleSetActive(currentCourse.id)} className="btn-secondary !px-3 !py-1 !text-xs">
+                <button type="button" onClick={() => void handleSetActive(currentCourse.id)} className="btn-secondary btn-sm">
                   {isKu ? 'بیکە بە چالاک' : 'Set Active'}
                 </button>
               )}

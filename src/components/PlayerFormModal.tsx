@@ -790,7 +790,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({ open, onClose,
                         );
                       }}
                       placeholder={isKu ? 'وەڵامی پرسیار لێرە بنووسە...' : 'Write answer here...'}
-                      className="calm-input !min-h-[60px] !py-2 !text-xs"
+                      className="calm-input !min-h-[64px] !text-xs"
                     />
                   </div>
                 );

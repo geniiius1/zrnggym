@@ -125,7 +125,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-dashboard',
         label: t.nav.dashboard,
-        hint: '/dashboard',
+        hint: '/',
         icon: LayoutDashboard,
         onSelect: () => {
           onClose();
@@ -313,7 +313,16 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                           </div>
                           <div className="truncate text-[11px] text-[#6B7974] dark:text-[#8E9C97]">
                             {p.social_platform}
-                            {p.social_handle ? ` (${p.social_handle})` : ''} · {p.answered_count || 0}/25
+                            {p.social_handle ? (
+                              <>
+                                {' ('}
+                                <span dir="ltr">{p.social_handle}</span>
+                                {')'}
+                              </>
+                            ) : (
+                              ''
+                            )}{' '}
+                            · {p.answered_count || 0}/25
                           </div>
                         </div>
                       </div>

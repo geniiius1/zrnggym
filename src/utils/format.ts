@@ -180,9 +180,27 @@ export function formatFoodPlanForSocialMedia(
   return lines.join('\n');
 }
 
-export function formatDateShort(dateStr?: string | null): string {
+const KURDISH_MONTHS = [
+  'کانوونی دووەم',
+  'شوبات',
+  'ئازار',
+  'نیسان',
+  'ئایار',
+  'حوزەیران',
+  'تەمووز',
+  'ئاب',
+  'ئەیلوول',
+  'تشرینی یەکەم',
+  'تشرینی دووەم',
+  'کانوونی یەکەم',
+];
+
+export function formatDateShort(dateStr?: string | null, lang: Language = 'en'): string {
   if (!dateStr) return '-';
   const d = new Date(dateStr.length === 10 ? `${dateStr}T00:00:00` : dateStr);
   if (Number.isNaN(d.getTime())) return dateStr;
+  if (lang === 'ku') {
+    return `${d.getDate()} ${KURDISH_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }

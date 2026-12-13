@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Router } from 'express';
@@ -6,7 +7,7 @@ import { DATA_DIR, DB_PATH, DEMO_MODE, UPLOADS_DIR } from '../config';
 import { getDb, getIntakeQuestions, getSetting, resetDbConnection, setSetting } from '../db/database';
 import { DEFAULT_INTAKE_QUESTIONS, type IntakeQuestionDef } from '../db/defaultQuestions';
 import { seedDemoData } from '../db/seed';
-import { requireAuth, requireOwner } from '../middleware/auth';
+import { requireAuth, requireOwner, resolveSessionAdmin } from '../middleware/auth';
 import { cleanString } from '../utils/validation';
 
 const dbUpload = multer({
@@ -113,7 +114,8 @@ router.post('/backup/import-db', requireOwner, dbUpload.single('dbFile'), (req, 
     fs.writeFileSync(DB_PATH, file.buffer);
     const db = getDb();
     const playerCount = (db.prepare('SELECT COUNT(*) AS cnt FROM players').get() as { cnt: number }).cnt;
-    res.json({ ok: true, totalPlayers: playerCount });
+    const currentSession = resolveSessionAdmin(req);
+    res.json({ ok: true, totalPlayers: playerCount, requiresRelogin: !currentSession });
   } catch (err) {
     resetDbConnection();
     if (rollbackBuf) {
@@ -483,7 +485,7 @@ router.post('/backup/import', requireOwner, (req, res) => {
         const safeBaseName = path.basename(String(ph.filename || 'photo.jpg')).replace(/[^a-zA-Z0-9._-]/g, '_');
         const dir = path.join(UPLOADS_DIR, 'players', String(mappedPid));
         fs.mkdirSync(dir, { recursive: true });
-        const diskFile = `${Date.now()}-${safeBaseName}`;
+        const diskFile = `${Date.now()}-${crypto.randomUUID().slice(0, 6)}-${safeBaseName}`;
         const buf = Buffer.from(String(ph.base64Data), 'base64');
         fs.writeFileSync(path.join(dir, diskFile), buf);
         insPhoto.run(

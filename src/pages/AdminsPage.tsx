@@ -264,15 +264,17 @@ export const AdminsPage: React.FC = () => {
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-[#6B7974]">{a.specialty || 'Coach'}</div>
+                          <div className="text-xs text-[#6B7974]">{a.specialty || (isKu ? 'ڕاهێنەر' : 'Coach')}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-xs" dir="ltr">
+                    <td className="px-4 py-4 text-xs">
                       <div className="font-mono-num font-semibold text-[#2A3531] dark:text-[#E2E8E5]">
-                        @{a.username}
+                        <span dir="ltr">@{a.username}</span>
                       </div>
-                      <div className="text-[#7D8A85]">{a.email || '-'}</div>
+                      <div className="text-[#7D8A85]">
+                        <span dir="ltr">{a.email || '-'}</span>
+                      </div>
                     </td>
                     <td className="px-4 py-4">
                       <span
@@ -287,7 +289,7 @@ export const AdminsPage: React.FC = () => {
                     </td>
                     <td className="font-mono-num px-4 py-4 text-xs font-bold">{a.assigned_players_count || 0}</td>
                     <td className="px-4 py-4 text-xs text-[#6B7974]">
-                      {a.last_login_at ? formatDateShort(a.last_login_at) : isKu ? 'هەرگیز' : 'Never'}
+                      {a.last_login_at ? formatDateShort(a.last_login_at, lang) : isKu ? 'هەرگیز' : 'Never'}
                     </td>
                     <td className="px-4 py-4">
                       <span
@@ -445,6 +447,7 @@ export const AdminsPage: React.FC = () => {
             </label>
             <input
               type="password"
+              dir="ltr"
               required={!editing}
               minLength={editing && !password ? undefined : 6}
               value={password}

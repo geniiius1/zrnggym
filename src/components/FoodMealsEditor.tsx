@@ -28,7 +28,7 @@ export const FoodMealsEditor: React.FC<FoodMealsEditorProps> = ({ meals, onChang
       ...meals,
       {
         mealNumber: nextNum,
-        name: `Meal ${nextNum}`,
+        name: isKu ? `ژەمی ${nextNum}` : `Meal ${nextNum}`,
         timeHint: '',
         notes: '',
         items: [],
@@ -111,7 +111,7 @@ export const FoodMealsEditor: React.FC<FoodMealsEditorProps> = ({ meals, onChang
                   type="text"
                   value={meal.name}
                   onChange={(e) => updateMeal(mealIdx, { name: e.target.value })}
-                  placeholder={`Meal ${mealIdx + 1}`}
+                  placeholder={isKu ? `ژەمی ${mealIdx + 1}` : `Meal ${mealIdx + 1}`}
                   className="calm-input calm-input-sm font-bold"
                 />
                 <input

@@ -75,7 +75,7 @@ export const SmartPasteModal: React.FC<SmartPasteModalProps> = ({ open, onClose,
           {matchedNumbers.length === 0 ? (
             <p className="text-xs text-[#6B7974]">
               {isKu
-                ? 'وەڵامەکان بە ژمارە دەستپێبکە وەک 1. ، 2. بۆ پێشبینی لێرە.'
+                ? 'وەڵامەکان بە ژمارە دەستپێبکە وەک 1. یان ١. بۆ پێشاندانی ڕاستەوخۆ لێرە.'
                 : 'Paste numbered answers starting with 1., 2., etc. to preview matches here.'}
             </p>
           ) : (
@@ -88,7 +88,7 @@ export const SmartPasteModal: React.FC<SmartPasteModalProps> = ({ open, onClose,
                     className="rounded-xl border border-[#E4E8E2] bg-white p-3 text-xs dark:border-white/10 dark:bg-[#191F1D]"
                   >
                     <div className="font-semibold text-teal-700 dark:text-teal-400">
-                      Q{num}. {q?.label || `Question ${num}`}
+                      {isKu ? `${num}.` : `Q${num}.`} {q?.label || (isKu ? `پرسیاری ${num}` : `Question ${num}`)}
                     </div>
                     <div className="mt-1 whitespace-pre-wrap text-[#2A3531] dark:text-[#E2E8E5]">{parsed[num]}</div>
                   </div>

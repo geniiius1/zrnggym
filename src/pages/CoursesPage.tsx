@@ -78,9 +78,9 @@ export const CoursesPage: React.FC = () => {
     setTplDays([
       {
         dayNumber: 1,
-        title: 'Day 1: Upper Body',
-        focus: 'Chest, Back, Shoulders',
-        warmup: '5 min cardio + shoulder warmup',
+        title: isKu ? 'ڕۆژی ١: بەشی سەرەوەی لەش' : 'Day 1: Upper Body',
+        focus: isKu ? 'سنگ، پشت، شان' : 'Chest, Back, Shoulders',
+        warmup: isKu ? '٥ خولەک کاردیۆ و گەرمکردنی شان' : '5 min cardio + shoulder warmup',
         exercises: [],
       },
     ]);
@@ -264,14 +264,14 @@ export const CoursesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openEditTemplate(tpl)}
-                  className="btn-primary !px-3.5 !py-1.5 !text-xs"
+                  className="btn-primary btn-sm"
                 >
                   <Edit3 className="h-3.5 w-3.5" /> {isKu ? 'دەستکاری نموونە' : 'Edit Template'}
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleDeleteTemplate(tpl.id)}
-                  className="rounded-xl p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                  className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-xl text-rose-600 transition hover:bg-rose-50 dark:hover:bg-rose-950/40"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

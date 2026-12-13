@@ -162,6 +162,7 @@ export const SetupPage: React.FC = () => {
                   </label>
                   <input
                     type="text"
+                    dir="ltr"
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -174,6 +175,7 @@ export const SetupPage: React.FC = () => {
                   </label>
                   <input
                     type="email"
+                    dir="ltr"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="coach@gym.com"
@@ -188,6 +190,7 @@ export const SetupPage: React.FC = () => {
                 </label>
                 <input
                   type="password"
+                  dir="ltr"
                   required
                   minLength={6}
                   value={password}
@@ -212,7 +215,7 @@ export const SetupPage: React.FC = () => {
             </span>
           </label>
 
-          <button type="submit" disabled={submitting} className="btn-primary w-full py-3">
+          <button type="submit" disabled={submitting} className="btn-primary w-full">
             {submitting ? t.auth.initializing : t.auth.createOwnerBtn}
           </button>
         </form>

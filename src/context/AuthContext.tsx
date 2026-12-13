@@ -2,9 +2,11 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
 import { api } from '../api/client';
 import {
+  DEFAULT_INTAKE_QUESTIONS_EN,
   DEFAULT_INTAKE_QUESTIONS_KU,
   type Language,
   TRANSLATIONS,
+  translateApiError,
   type Translations,
 } from '../i18n/translations';
 import type { AdminUser, GymBranding, IntakeQuestionDef } from '../types';
@@ -150,24 +152,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const displayQuestions = useMemo(() => {
-    if (lang !== 'ku') return intakeQuestions;
     return intakeQuestions.map((q, idx) => {
       const enPrefix = ENGLISH_DEFAULT_STARTS[idx];
       const kuDef = DEFAULT_INTAKE_QUESTIONS_KU[idx];
-      if (enPrefix && kuDef && q.label.startsWith(enPrefix)) {
+      const enDef = DEFAULT_INTAKE_QUESTIONS_EN[idx];
+      if (lang === 'ku' && enPrefix && kuDef && q.label.startsWith(enPrefix)) {
         return kuDef;
+      }
+      if (lang === 'en' && enDef && kuDef && q.label === kuDef.label) {
+        return enDef;
       }
       return q;
     });
   }, [intakeQuestions, lang]);
 
-  const notify = useCallback((message: string, type: 'success' | 'error' | 'info' = 'success') => {
-    const id = Date.now() + Math.floor(Math.random() * 1000);
-    setToasts((prev) => [...prev, { id, type, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3800);
-  }, []);
+  const notify = useCallback(
+    (message: string, type: 'success' | 'error' | 'info' = 'success') => {
+      const localizedMessage = type === 'error' ? translateApiError(message, lang) : message;
+      const id = Date.now() + Math.floor(Math.random() * 1000);
+      setToasts((prev) => [...prev, { id, type, message: localizedMessage }]);
+      setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 3800);
+    },
+    [lang],
+  );
 
   const refreshAuth = useCallback(async () => {
     try {
@@ -302,13 +311,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-2.5">
-              <button type="button" onClick={() => resolveConfirm(false)} className="btn-secondary !px-4 !py-2 !text-xs">
+              <button type="button" onClick={() => resolveConfirm(false)} className="btn-secondary btn-sm">
                 {TRANSLATIONS[lang].actions.cancel}
               </button>
               <button
                 type="button"
                 onClick={() => resolveConfirm(true)}
-                className={`inline-flex cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-xs font-bold text-white shadow-xs transition active:scale-[0.985] ${
+                className={`inline-flex h-[36px] cursor-pointer items-center justify-center rounded-xl px-4 text-xs font-bold text-white shadow-xs transition active:scale-[0.985] ${
                   confirmState.tone === 'warning'
                     ? 'bg-amber-600 hover:bg-amber-500'
                     : confirmState.tone === 'primary'

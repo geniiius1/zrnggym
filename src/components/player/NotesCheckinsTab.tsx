@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Pin, Plus, Scale, StickyNote, Trash2 } from 'lucide-react';
 import { api } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
+import { translateNoteCategory } from '../../i18n/translations';
 import type { PlayerCheckin, PlayerNote } from '../../types';
 import { formatDateShort } from '../../utils/format';
 import { WeightChart } from '../WeightChart';
@@ -215,8 +216,8 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg bg-[#F3F5F2] px-2 py-0.5 text-[11px] font-bold text-[#394540] dark:bg-white/10 dark:text-[#D9E2DF]">
-                        {n.category}
+                      <span className="rounded-lg bg-white px-2 py-0.5 text-[11px] font-bold text-[#394540] dark:bg-white/10 dark:text-[#D9E2DF]">
+                        {translateNoteCategory(n.category, lang)}
                       </span>
                       {n.is_pinned ? (
                         <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
@@ -249,7 +250,7 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
                   {n.content}
                 </p>
                 <div className="mt-2.5 text-[11px] text-[#7D8A85]">
-                  {n.author_name || 'Coach'} · {formatDateShort(n.created_at)}
+                  {n.author_name || (isKu ? 'ڕاهێنەر' : 'Coach')} · {formatDateShort(n.created_at, lang)}
                 </div>
               </div>
             ))
@@ -324,7 +325,7 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
                 <tbody className="divide-y divide-[#EEF1EC] dark:divide-white/[0.05]">
                   {[...checkins].reverse().map((c) => (
                     <tr key={c.id}>
-                      <td className="px-4 py-2.5 font-semibold">{formatDateShort(c.checkin_date)}</td>
+                      <td className="px-4 py-2.5 font-semibold">{formatDateShort(c.checkin_date, lang)}</td>
                       <td className="font-mono-num px-3 py-2.5 font-bold text-teal-700 dark:text-teal-400">
                         {c.weight_kg ? `${c.weight_kg} kg` : '-'}
                       </td>

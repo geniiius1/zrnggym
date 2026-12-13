@@ -573,28 +573,39 @@ router.post('/:id/photos', upload.array('photos', 12), (req, res) => {
   );
 
   const insertedIds: number[] = [];
-  for (const file of files) {
-    const ext = ALLOWED_IMAGE_MIME[file.mimetype.toLowerCase()] || '.jpg';
-    const safeName = `${Date.now()}-${crypto.randomUUID()}${ext}`;
-    const fullPath = path.join(playerDir, safeName);
-    fs.writeFileSync(fullPath, file.buffer);
-    const relPath = `players/${playerId}/${safeName}`;
-    const result = insertPhoto.run(
-      playerId,
-      relPath,
-      cleanString(file.originalname, 200) || safeName,
-      file.mimetype.toLowerCase(),
-      file.size,
-      pose,
-      takenDate,
-      weightKg,
-      notes,
-      req.admin!.id,
-    );
-    insertedIds.push(Number(result.lastInsertRowid));
+  const writtenPaths: string[] = [];
+  db.exec('BEGIN');
+  try {
+    for (const file of files) {
+      const ext = ALLOWED_IMAGE_MIME[file.mimetype.toLowerCase()] || '.jpg';
+      const safeName = `${Date.now()}-${crypto.randomUUID()}${ext}`;
+      const fullPath = path.join(playerDir, safeName);
+      fs.writeFileSync(fullPath, file.buffer);
+      writtenPaths.push(fullPath);
+      const relPath = `players/${playerId}/${safeName}`;
+      const result = insertPhoto.run(
+        playerId,
+        relPath,
+        cleanString(file.originalname, 200) || safeName,
+        file.mimetype.toLowerCase(),
+        file.size,
+        pose,
+        takenDate,
+        weightKg,
+        notes,
+        req.admin!.id,
+      );
+      insertedIds.push(Number(result.lastInsertRowid));
+    }
+    db.prepare("UPDATE players SET updated_at = datetime('now') WHERE id = ?").run(playerId);
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    for (const p of writtenPaths) {
+      if (fs.existsSync(p)) fs.unlinkSync(p);
+    }
+    throw err;
   }
-
-  db.prepare("UPDATE players SET updated_at = datetime('now') WHERE id = ?").run(playerId);
 
   const photos = db
     .prepare(

@@ -56,7 +56,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="btn-secondary !px-3 !py-1.5 !text-xs"
+          className="btn-secondary btn-sm"
         >
           <Camera className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
           {isKu ? 'هەڵبژاردنی وێنە' : 'Choose Photo'}
@@ -69,7 +69,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
               if (inputRef.current) inputRef.current.value = '';
               onClearOrRemove();
             }}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-rose-200 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
+            className="inline-flex h-[36px] cursor-pointer items-center gap-1 rounded-xl border border-rose-200 px-3 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/40"
           >
             <Trash2 className="h-3.5 w-3.5" />
             {isKu ? 'لابردن' : 'Remove'}

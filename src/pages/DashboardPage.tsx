@@ -15,6 +15,7 @@ import { api } from '../api/client';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import { GoalBadge, StatusBadge } from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
+import { translateNoteCategory } from '../i18n/translations';
 import type { PlayerSummary } from '../types';
 import { formatDateShort, formatQuestionsForSocialMedia } from '../utils/format';
 
@@ -249,7 +250,16 @@ export const DashboardPage: React.FC = () => {
                         </div>
                         <div className="mt-1 text-xs text-[#6B7974] dark:text-[#8E9C97]">
                           {p.social_platform}
-                          {p.social_handle ? ` (${p.social_handle})` : ''} · {formatDateShort(p.joined_at)}
+                          {p.social_handle ? (
+                            <>
+                              {' ('}
+                              <span dir="ltr">{p.social_handle}</span>
+                              {')'}
+                            </>
+                          ) : (
+                            ''
+                          )}{' '}
+                          · {formatDateShort(p.joined_at, lang)}
                         </div>
                       </div>
                     </div>
@@ -309,7 +319,7 @@ export const DashboardPage: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       {note.is_pinned ? <Pin className="h-3 w-3 text-amber-600" /> : null}
                       <span className="rounded-lg bg-white px-2 py-0.5 text-[10px] font-semibold text-[#5C6964] dark:bg-white/10 dark:text-[#A3B1AC]">
-                        {note.category}
+                        {translateNoteCategory(note.category, lang)}
                       </span>
                     </div>
                   </div>
@@ -320,7 +330,7 @@ export const DashboardPage: React.FC = () => {
                     {note.content}
                   </p>
                   <div className="mt-2 text-[10px] text-[#8B9893]">
-                    {note.author_name || 'Coach'} · {formatDateShort(note.created_at)}
+                    {note.author_name || (lang === 'ku' ? 'ڕاهێنەر' : 'Coach')} · {formatDateShort(note.created_at, lang)}
                   </div>
                 </Link>
               ))}

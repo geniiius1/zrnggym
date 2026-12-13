@@ -16,7 +16,7 @@ import type { GymBranding, IntakeQuestionDef } from '../types';
 type SettingsTab = 'branding' | 'questions' | 'backup';
 
 export const SettingsPage: React.FC = () => {
-  const { admin, gym, intakeQuestions, demoMode, lang, t, refreshAuth, notify, confirmAction } = useAuth();
+  const { admin, gym, displayQuestions, demoMode, lang, t, refreshAuth, notify, confirmAction } = useAuth();
   const isOwner = admin?.role === 'owner';
   const isKu = lang === 'ku';
 
@@ -28,7 +28,7 @@ export const SettingsPage: React.FC = () => {
   const [gymAddress, setGymAddress] = useState(gym.gymAddress);
   const [savingBranding, setSavingBranding] = useState(false);
 
-  const [questions, setQuestions] = useState<IntakeQuestionDef[]>(intakeQuestions);
+  const [questions, setQuestions] = useState<IntakeQuestionDef[]>(displayQuestions);
   const [savingQs, setSavingQs] = useState(false);
 
   const [dataDir, setDataDir] = useState(() => api.getPeek<{ dataDir: string }>('/api/settings')?.dataDir || '');
@@ -44,8 +44,8 @@ export const SettingsPage: React.FC = () => {
     setGymPhone(gym.gymPhone);
     setGymSocial(gym.gymSocial);
     setGymAddress(gym.gymAddress);
-    setQuestions(intakeQuestions);
-  }, [gym, intakeQuestions]);
+    setQuestions(displayQuestions);
+  }, [gym, displayQuestions]);
 
   useEffect(() => {
     api
@@ -151,12 +151,21 @@ export const SettingsPage: React.FC = () => {
     try {
       const form = new FormData();
       form.append('dbFile', file);
-      const res = await api.post<{ totalPlayers: number }>('/api/settings/backup/import-db', form);
-      await refreshAuth();
+      const res = await api.post<{ totalPlayers: number; requiresRelogin?: boolean }>(
+        '/api/settings/backup/import-db',
+        form,
+      );
       notify(
-        isKu ? `داتابەیس گەڕایەوە (${res.totalPlayers} یاریزان).` : `SQLite database restored (${res.totalPlayers} players).`,
+        res.requiresRelogin
+          ? isKu
+            ? `داتابەیس گەڕایەوە (${res.totalPlayers} یاریزان). تکایە بچۆ ژوورەوە.`
+            : `Database restored (${res.totalPlayers} players). Please sign in again.`
+          : isKu
+            ? `داتابەیس گەڕایەوە (${res.totalPlayers} یاریزان).`
+            : `SQLite database restored (${res.totalPlayers} players).`,
         'success',
       );
+      await refreshAuth();
     } catch (err) {
       notify((err as Error).message || 'Invalid SQLite .db file.', 'error');
     } finally {
@@ -364,12 +373,12 @@ export const SettingsPage: React.FC = () => {
                     : 'Portable .json bundles all records and photos; raw .db downloads a SQLite snapshot.'}
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/api/settings/backup/export" className="btn-primary !px-4 !py-2.5 !text-xs">
-                    <Download className="h-4 w-4" />
+                  <a href="/api/settings/backup/export" className="btn-primary btn-sm">
+                    <Download className="h-3.5 w-3.5" />
                     {t.settings.exportJson}
                   </a>
-                  <a href="/api/settings/backup/db" className="btn-secondary !px-4 !py-2.5 !text-xs">
-                    <Download className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+                  <a href="/api/settings/backup/db" className="btn-secondary btn-sm">
+                    <Download className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
                     {t.settings.exportDb}
                   </a>
                 </div>
@@ -385,8 +394,8 @@ export const SettingsPage: React.FC = () => {
                     : 'Upload a saved .json archive or a SQLite .db snapshot to restore immediately.'}
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
-                  <label className="btn-secondary cursor-pointer !px-4 !py-2.5 !text-xs">
-                    <Upload className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  <label className="btn-secondary btn-sm cursor-pointer">
+                    <Upload className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                     {restoring ? '...' : t.settings.restoreJson}
                     <input
                       ref={restoreInputRef}
@@ -401,8 +410,8 @@ export const SettingsPage: React.FC = () => {
                     />
                   </label>
 
-                  <label className="btn-secondary cursor-pointer !px-4 !py-2.5 !text-xs">
-                    <Database className="h-4 w-4 text-teal-700 dark:text-teal-400" />
+                  <label className="btn-secondary btn-sm cursor-pointer">
+                    <Database className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
                     {restoringDb ? '...' : isKu ? 'گەڕاندنەوەی فایلی .db' : 'Restore .db File'}
                     <input
                       ref={restoreDbInputRef}
@@ -422,9 +431,9 @@ export const SettingsPage: React.FC = () => {
                       type="button"
                       disabled={resettingDemo}
                       onClick={handleDemoReset}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+                      className="inline-flex h-[36px] cursor-pointer items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 text-xs font-bold text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
                     >
-                      <RefreshCw className="h-4 w-4" />
+                      <RefreshCw className="h-3.5 w-3.5" />
                       {resettingDemo ? '...' : t.settings.resetDemo}
                     </button>
                   )}

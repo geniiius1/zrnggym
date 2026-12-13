@@ -177,7 +177,7 @@ export const PlayerDetailPage: React.FC = () => {
           {t.players.backToList}
         </Link>
         <div className="text-xs text-[#7D8A85]">
-          {formatDateShort(player.updated_at)} · {player.assigned_coach_name || '-'}
+          {formatDateShort(player.updated_at, lang)} · {player.assigned_coach_name || '-'}
         </div>
       </div>
 
@@ -411,7 +411,7 @@ export const PlayerDetailPage: React.FC = () => {
                     <div className="font-bold text-[#17201D] dark:text-white">{activeCourse.title}</div>
                     <div className="mt-1 text-xs text-[#6B7974]">
                       {activeCourse.days_per_week} {lang === 'ku' ? 'ڕۆژ' : 'days'} ·{' '}
-                      {translateLevel(activeCourse.level, lang)} · {formatDateShort(activeCourse.start_date)}
+                      {translateLevel(activeCourse.level, lang)} · {formatDateShort(activeCourse.start_date, lang)}
                     </div>
                   </div>
                 ) : (

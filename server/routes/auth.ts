@@ -89,7 +89,7 @@ router.post('/setup', (req, res) => {
     seedKurdishSamplePlayers(db, adminId);
   }
   assignOrphanSeededRecords(db, adminId);
-  createSessionForAdmin(res, adminId);
+  createSessionForAdmin(res, adminId, req);
 
   const admin = db
     .prepare('SELECT id, full_name, username, email, role, specialty, avatar_filename, is_active FROM admins WHERE id = ?')
@@ -112,7 +112,7 @@ router.post('/login', (req, res) => {
     return;
   }
 
-  const adminRow = db
+  let adminRow = db
     .prepare('SELECT * FROM admins WHERE LOWER(username) = LOWER(?)')
     .get(username) as
     | {
@@ -128,6 +128,12 @@ router.post('/login', (req, res) => {
       }
     | undefined;
 
+  if (!adminRow && username.includes('@')) {
+    adminRow = db
+      .prepare('SELECT * FROM admins WHERE email != \'\' AND LOWER(email) = LOWER(?) LIMIT 1')
+      .get(username) as typeof adminRow;
+  }
+
   if (!adminRow || !verifyPassword(password, adminRow.password_hash)) {
     res.status(401).json({ error: 'Invalid username or password.' });
     return;
@@ -138,7 +144,7 @@ router.post('/login', (req, res) => {
     return;
   }
 
-  createSessionForAdmin(res, adminRow.id);
+  createSessionForAdmin(res, adminRow.id, req);
 
   res.json({
     admin: {

@@ -28,9 +28,9 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
       ...days,
       {
         dayNumber: nextNum,
-        title: `Day ${nextNum}: Training Session`,
+        title: isKu ? `ڕۆژی ${nextNum}: ڕاهێنان` : `Day ${nextNum}: Training Session`,
         focus: '',
-        warmup: '5 min cardio + mobility',
+        warmup: isKu ? '٥ خولەک کاردیۆ و گەرمکردن' : '5 min cardio + mobility',
         exercises: [],
       },
     ]);
@@ -116,7 +116,7 @@ export const CourseDaysEditor: React.FC<CourseDaysEditorProps> = ({ days, onChan
                   type="text"
                   value={day.title}
                   onChange={(e) => updateDay(dayIdx, { title: e.target.value })}
-                  placeholder={`Day ${dayIdx + 1}`}
+                  placeholder={isKu ? `ڕۆژی ${dayIdx + 1}` : `Day ${dayIdx + 1}`}
                   className="calm-input calm-input-sm font-bold"
                 />
                 <input

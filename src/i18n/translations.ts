@@ -2,156 +2,309 @@ import type { IntakeQuestionDef } from '../types';
 
 export type Language = 'en' | 'ku';
 
+export const DEFAULT_INTAKE_QUESTIONS_EN: IntakeQuestionDef[] = [
+  {
+    number: 1,
+    category: 'Goals & Lifestyle',
+    label: 'What is your main fitness goal and target timeline?',
+    hint: 'e.g., Lose 10kg fat in 4 months, gain lean muscle, improve strength & posture',
+  },
+  {
+    number: 2,
+    category: 'Goals & Lifestyle',
+    label: 'What is your daily job/occupation and daily movement level?',
+    hint: 'e.g., Desk job 8h/day, student, construction/standing all day, daily step estimate',
+  },
+  {
+    number: 3,
+    category: 'Goals & Lifestyle',
+    label: 'How many hours do you sleep per night and how is your sleep quality?',
+    hint: 'e.g., 6-7 hours, wake up tired, trouble falling asleep',
+  },
+  {
+    number: 4,
+    category: 'Goals & Lifestyle',
+    label: 'How would you rate your daily stress and energy levels (1-10)?',
+    hint: 'Include high-stress times of day or afternoon energy crashes',
+  },
+  {
+    number: 5,
+    category: 'Goals & Lifestyle',
+    label: 'What is your past gym/sports experience and when did you last train consistently?',
+    hint: 'e.g., Complete beginner, trained 2 years ago, played football, 6 months gym experience',
+  },
+  {
+    number: 6,
+    category: 'Health & Injuries',
+    label: 'Do you have any current or past joint pain, injuries, or surgeries?',
+    hint: 'Lower back, knees, shoulders, neck, wrists, ankles, disc issues, etc.',
+  },
+  {
+    number: 7,
+    category: 'Health & Injuries',
+    label: 'Do you have any diagnosed medical conditions?',
+    hint: 'Blood pressure, diabetes, thyroid, PCOS, asthma, heart, cholesterol, anemia, etc.',
+  },
+  {
+    number: 8,
+    category: 'Health & Injuries',
+    label: 'Are you currently taking any prescribed medications or hormones?',
+    hint: 'List medication name and timing if relevant to training/nutrition',
+  },
+  {
+    number: 9,
+    category: 'Health & Injuries',
+    label: 'Do you ever feel dizziness, chest tightness, or shortness of breath during exertion?',
+    hint: 'Important safety screening before high-intensity workouts',
+  },
+  {
+    number: 10,
+    category: 'Health & Injuries',
+    label: 'Are there any specific exercises or movements that cause you pain or doctor advised against?',
+    hint: 'e.g., Deep squats hurt knee, overhead pressing irritates shoulder',
+  },
+  {
+    number: 11,
+    category: 'Training & Equipment',
+    label: 'How many days per week can you commit to training consistently?',
+    hint: 'Be realistic: 3, 4, 5, or 6 days per week',
+  },
+  {
+    number: 12,
+    category: 'Training & Equipment',
+    label: 'How long can each workout be, and what time of day do you prefer to train?',
+    hint: 'e.g., 60 minutes at 6:00 PM after work, or 45 minutes early morning',
+  },
+  {
+    number: 13,
+    category: 'Training & Equipment',
+    label: 'Where will you train and what equipment do you have access to?',
+    hint: 'Full commercial gym, small local gym, home dumbbells/bands, bodyweight only',
+  },
+  {
+    number: 14,
+    category: 'Training & Equipment',
+    label: 'Which muscle groups or body areas do you want to prioritize most?',
+    hint: 'e.g., Upper chest & shoulders, glutes & core, arms, overall fat reduction',
+  },
+  {
+    number: 15,
+    category: 'Training & Equipment',
+    label: 'Do you currently do cardio or daily steps, and how do you feel about adding cardio?',
+    hint: 'Treadmill, bike, outdoor walking, swimming, football, etc.',
+  },
+  {
+    number: 16,
+    category: 'Nutrition & Habits',
+    label: 'Describe a typical day of eating right now (breakfast, lunch, dinner, snacks).',
+    hint: 'Include approximate meal times and late-night eating habits',
+  },
+  {
+    number: 17,
+    category: 'Nutrition & Habits',
+    label: 'Do you have any food allergies, intolerances, or foods you strictly avoid?',
+    hint: 'Lactose/dairy, gluten, nuts, seafood, pork, vegetarian, religious/personal restrictions',
+  },
+  {
+    number: 18,
+    category: 'Nutrition & Habits',
+    label: 'What healthy foods do you genuinely enjoy and want included in your food plan?',
+    hint: 'Proteins, carbs, fruits, local dishes you enjoy eating regularly',
+  },
+  {
+    number: 19,
+    category: 'Nutrition & Habits',
+    label: 'How much water, coffee/tea, sugary drinks, or fast food do you consume daily/weekly?',
+    hint: 'Include energy drinks, sodas, sugar in tea/coffee, weekend restaurant meals',
+  },
+  {
+    number: 20,
+    category: 'Nutrition & Habits',
+    label: 'Who prepares your meals, and how many meals per day fit your schedule best?',
+    hint: 'e.g., I cook/meal-prep myself, family cooks, eat at work; prefer 3 meals + 1 snack',
+  },
+  {
+    number: 21,
+    category: 'Supplements & Commitment',
+    label: 'Do you take any supplements now, or are you open to basic supplements if needed?',
+    hint: 'Whey protein, creatine, omega-3, vitamin D, multivitamin, or food-only preference',
+  },
+  {
+    number: 22,
+    category: 'Supplements & Commitment',
+    label: 'What food & supplement budget tier works best for your meal plan?',
+    hint: 'Budget-friendly everyday foods, moderate balanced, or flexible premium options',
+  },
+  {
+    number: 23,
+    category: 'Supplements & Commitment',
+    label: 'What has been your biggest obstacle in past diets or training programs?',
+    hint: 'e.g., Cravings at night, lack of time, getting bored, losing motivation after 3 weeks',
+  },
+  {
+    number: 24,
+    category: 'Supplements & Commitment',
+    label: 'Do you have a special upcoming event, competition, or milestone date?',
+    hint: 'Wedding, vacation, photo shoot, athletic tryout, or personal deadline',
+  },
+  {
+    number: 25,
+    category: 'Supplements & Commitment',
+    label: 'How committed are you to following the plan (1-10) & anything else your coach should know?',
+    hint: 'Final notes, check-in day preference, preferred contact channel (WhatsApp/Instagram)',
+  },
+];
+
 export const DEFAULT_INTAKE_QUESTIONS_KU: IntakeQuestionDef[] = [
   {
     number: 1,
     category: 'ئامانج و شێوازی ژیان',
-    label: 'ئامانجی سەرەکی تۆ لە وەرزش و ماوەی دیاریکراوت چییە؟',
-    hint: 'نموونە: دابەزاندنی ١٠ کیلۆ لە ٤ مانگدا، یان زیادکردنی ماسولکە',
+    label: 'ئامانجی سەرەکیت لە وەرزش و ماوەی دیاریکراوت چییە؟',
+    hint: 'نموونە: دابەزاندنی ١٠ کیلۆ لە ٤ مانگدا، یان زیادکردنی ماسولکە و ڕێکخستنی لەش',
   },
   {
     number: 2,
     category: 'ئامانج و شێوازی ژیان',
     label: 'کار و پیشەی ڕۆژانەت چییە و چەندە جوڵەت هەیە؟',
-    hint: 'نموونە: کاری نووسینگە ٨ کاتژمێر، خوێندکار، یان کاری بەپێوە',
+    hint: 'نموونە: کاری نووسینگە ٨ کاتژمێر، خوێندکار، یان کاری بەپێوە و هاتوچۆ',
   },
   {
     number: 3,
     category: 'ئامانج و شێوازی ژیان',
     label: 'ڕۆژانە چەند کاتژمێر دەخەویت و کوالێتی خەوەکەت چۆنە؟',
-    hint: 'نموونە: ٦ بۆ ٧ کاتژمێر، خەوی قووڵ یان پچڕپچڕ',
+    hint: 'نموونە: ٦ بۆ ٧ کاتژمێر، خەوی قووڵ یان پچڕپچڕ و ماندووبوون',
   },
   {
     number: 4,
     category: 'ئامانج و شێوازی ژیان',
-    label: 'ئاستی فشار و ماندووبوونی ڕۆژانەت لە ١ تا ١٠ چەندە؟',
-    hint: 'کاتی ماندووبوون یان فشاری ڕۆژ دیاری بکە',
+    label: 'ئاستی سترێس و وزەی ڕۆژانەت لە ١ تا ١٠ چەندە؟',
+    hint: 'کاتەکانی زۆرترین فشار یان کەمبوونەوەی وزە لە ڕۆژدا بنووسە',
   },
   {
     number: 5,
     category: 'ئامانج و شێوازی ژیان',
-    label: 'ئەزموونی پێشووت لە جیم چییە و کەی دوایین جار ڕاهێنانت کردووە؟',
-    hint: 'نموونە: سەرەتایی، ٢ ساڵ پێش ئێستا، یان بەردەوام',
+    label: 'ئەزموونی پێشووت لە جیم چییە و کەی دوایین جار بە بەردەوامی ڕاهێنانت کردووە؟',
+    hint: 'نموونە: سەرەتاییم، ٢ ساڵ پێش ئێستا ڕاهێنانم کردووە، یان یاری تۆپی پێ',
   },
   {
     number: 6,
     category: 'تەندروستی و پێکان',
     label: 'ئایا هیچ ئازارێکی جومگە، پێکانی کۆن یان نەشتەرگەریت هەیە؟',
-    hint: 'پشت، ئەژنۆ، شان، مل، مەچەک یان دیسک',
+    hint: 'ئازاری پشت، ئەژنۆ، شان، مل، مەچەک یان دیسک',
   },
   {
     number: 7,
     category: 'تەندروستی و پێکان',
-    label: 'ئایا هیچ کێشەیەکی تەندروستی یان نەخۆشییەکی پزیشکیت هەیە؟',
-    hint: 'پەستانی خوێن، شەکرە، غودە، تەنگەنەفەسی یان دڵ',
+    label: 'ئایا هیچ نەخۆشی یان کێشەیەکی تەندروستی دەستنیشانکراوت هەیە؟',
+    hint: 'پەستانی خوێن، شەکرە، غودە، تەنگەنەفەسی، دڵ، کەمخوێنی یان چەوری خوێن',
   },
   {
     number: 8,
     category: 'تەندروستی و پێکان',
-    label: 'ئایا لە ئێستادا هیچ دەرمان یان هۆرمۆنێک بەکاردەهێنیت؟',
-    hint: 'ناوی دەرمان و کاتی بەکارهێنان بنووسە',
+    label: 'ئایا لە ئێستادا هیچ دەرمان یان هۆرمۆنێکی پزیشکی بەکاردەهێنیت؟',
+    hint: 'ناوی دەرمان و کاتی بەکارهێنان بنووسە ئەگەر پەیوەندی بە ڕاهێنانەوە هەبێت',
   },
   {
     number: 9,
     category: 'تەندروستی و پێکان',
-    label: 'ئایا لە کاتی وەرزشدا هەست بە سەرگێژخواردن یان ئازاری سنگ دەکەیت؟',
-    hint: 'بۆ سەلامەتی خۆت زۆر گرنگە وەڵام بدەیتەوە',
+    label: 'ئایا لە کاتی وەرزشدا هەست بە سەرگێژخواردن، تەنگەنەفەسی یان قورسی سنگ دەکەیت؟',
+    hint: 'پشکنینێکی گرنگە بۆ سەلامەتی پێش دەستپێکردنی ڕاهێنانی چڕ',
   },
   {
     number: 10,
     category: 'تەندروستی و پێکان',
-    label: 'هیچ جوڵە یان ڕاهێنانێک هەیە ئازارت پێ بدات یان قەدەغە کرابێت؟',
-    hint: 'نموونە: سکواتی قووڵ یان پەستانی قورس لەسەر شان',
+    label: 'هیچ جوڵە یان ڕاهێنانێک هەیە ئازارت پێ بدات یان پزیشک قەدەغەی کردبێت؟',
+    hint: 'نموونە: سکواتی قووڵ ئەژنۆم دێشێنێت یان پەستان لەسەر شان ئازارم دەدات',
   },
   {
     number: 11,
     category: 'ڕاهێنان و ئامێرەکان',
-    label: 'لە هەفتەیەکدا چەند ڕۆژ دەتوانیت بە بەردەوامی بێیت بۆ ڕاهێنان؟',
-    hint: 'بۆ نموونە: ٣، ٤، ٥ یان ٦ ڕۆژ',
+    label: 'لە هەفتەیەکدا چەند ڕۆژ دەتوانیت بە بەردەوامی ڕاهێنان بکەیت؟',
+    hint: 'بە ڕاستگۆیی دیاری بکە: ٣، ٤، ٥ یان ٦ ڕۆژ لە هەفتەدا',
   },
   {
     number: 12,
     category: 'ڕاهێنان و ئامێرەکان',
-    label: 'هەر ڕاهێنانێک چەند خولەک کاتت هەیە و کام کاتەت پێ گونجاوترە؟',
-    hint: 'نموونە: ٦٠ خولەک کاتژمێر ٦ی ئێوارە',
+    label: 'هەر ڕاهێنانێک چەند خولەک کاتت هەیە و کام کاتی ڕۆژ پێت گونجاوترە؟',
+    hint: 'نموونە: ٦٠ خولەک کاتژمێر ٦ی ئێوارە، یان ٤٥ خولەک بەیانیان',
   },
   {
     number: 13,
     category: 'ڕاهێنان و ئامێرەکان',
     label: 'لە کوێ ڕاهێنان دەکەیت و کام ئامێرانەت لەبەردەستدایە؟',
-    hint: 'هۆڵی جیم، دمبڵی ماڵەوە یان تەنها کێشی لەش',
+    hint: 'هۆڵی جیمی تەواو، جیمی بچووک، دمبڵی ماڵەوە یان تەنها کێشی لەش',
   },
   {
     number: 14,
     category: 'ڕاهێنان و ئامێرەکان',
-    label: 'زیاتر حەز دەکەیت گرنگی بە کام بەشەی لەشت بدرێت؟',
-    hint: 'نموونە: سنگ و شان، کەمەر، باسک یان قاچ و گلوتس',
+    label: 'حەز دەکەیت زیاتر گرنگی بە کام ماسولکە یان بەشەی لەشت بدرێت؟',
+    hint: 'نموونە: سنگ و شان، کەمەر و سک، باسک یان قاچ و سمت',
   },
   {
     number: 15,
     category: 'ڕاهێنان و ئامێرەکان',
-    label: 'ئایا ئێستا کاردیۆ یان پیاسە دەکەیت و ئامادەیت زیادی بکەیت؟',
-    hint: 'ڕاکردن، پایسکل، پیاسە یان مەلەوانی',
+    label: 'ئێستا کاردیۆ یان هەنگاو و ڕۆیشتنی ڕۆژانەت هەیە، و ئامادەیت زیادی بکەیت؟',
+    hint: 'ترێدمیڵ، پایسکل، پیاسەی دەرەوە، مەلەوانی یان تۆپی پێ',
   },
   {
     number: 16,
     category: 'خۆراک و خووەکان',
-    label: 'ڕۆژێکی ئاسایی خواردنت چۆنە (بەیانی، نیوەڕۆ، ئێوارە، نێوان ژەمەکان)؟',
-    hint: 'کاتی ژەمەکان و خواردنی شەوانە بنووسە',
+    label: 'ڕۆژێکی ئاسایی خواردنت چۆنە (بەیانی، نیوەڕۆ، ئێوارە و نێوان ژەمەکان)؟',
+    hint: 'کاتی ژەمەکان و خواردنی درەنگانی شەو بنووسە',
   },
   {
     number: 17,
     category: 'خۆراک و خووەکان',
     label: 'ئایا هەستیاریت (حەساسیەت) بە هیچ خۆراکێک هەیە یان خواردنێک نایخۆیت؟',
-    hint: 'شیرەمەنی، گلوتن، چەرەزات، ماسی یان ڕووەکی',
+    hint: 'شیرەمەنی، گلوتن، چەرەزات، خواردنی دەریایی یان ڕووەکیبوون',
   },
   {
     number: 18,
     category: 'خۆراک و خووەکان',
-    label: 'کام خواردنە تەندروستانەت پێ خۆشە لە پلانەکەتدا دابنرێن؟',
-    hint: 'مریشک، گۆشت، برنج، هێلکە، سەوزە، میوە یان شۆفان',
+    label: 'کام خواردنە تەندروستانەت پێ خۆشە و دەتەوێت لە پلانەکەتدا هەبێت؟',
+    hint: 'مریشک، گۆشت، برنج، هێلکە، شۆفان، سەوزە، میوە و خواردنی ناوخۆیی',
   },
   {
     number: 19,
     category: 'خۆراک و خووەکان',
-    label: 'ڕۆژانە بڕی ئاو، قاوە، چا یان خواردنی دەرەوەت چەندە؟',
-    hint: 'خواردنەوەی شەکراوی، وزەبەخش یان فاست فوود',
+    label: 'ڕۆژانە یان هەفتانە چەند ئاو، قاوە، چا، خواردنەوەی شەکراوی یان فاست فوود دەخۆیت؟',
+    hint: 'خواردنەوەی گازدار، وزەبەخش، شەکر لە چا و قاوە و خواردنی کۆتایی هەفتە',
   },
   {
     number: 20,
     category: 'خۆراک و خووەکان',
-    label: 'کێ خواردنەکانت ئامادە دەکات و چەند ژەم لە ڕۆژێکدا بۆت ئاسانە؟',
-    hint: 'نموونە: خۆم یان ماڵەوە؛ ٣ یان ٤ ژەم',
+    label: 'کێ خواردنەکانت ئامادە دەکات و چەند ژەم لە ڕۆژێکدا لەگەڵ کاتت دەگونجێت؟',
+    hint: 'نموونە: خۆم ئامادەی دەکەم، ماڵەوە ئامادەی دەکات؛ ٣ ژەم + ١ سناک',
   },
   {
     number: 21,
     category: 'تەواوکەر و پابەندبوون',
-    label: 'هیچ تەواوکەرێکی خۆراکی (سەپلیمێنت) بەکاردەهێنیت یان نیازی کڕینت هەیە؟',
-    hint: 'وەی پرۆتین، کریاتین، ئۆمێگا-٣ یان مەڵتی ڤیتامین',
+    label: 'ئێستا هیچ تەواوکەرێکی خۆراکی (سەپلیمێنت) بەکاردەهێنیت یان ئامادەیت بەکاریبهێنیت ئەگەر پێویست بوو؟',
+    hint: 'وەی پرۆتین، کریاتین، ئۆمێگا-٣، ڤیتامین D یان تەنها خواردنی سروشتی',
   },
   {
     number: 22,
     category: 'تەواوکەر و پابەندبوون',
-    label: 'بودجەی مانگانەت بۆ خۆراک و تەواوکەرەکان چۆنە؟',
-    hint: 'ئابووری، مامناوەند یان کراوە',
+    label: 'کام ئاستی بودجە بۆ خۆراک و تەواوکەرەکان لەگەڵ بارودۆخت دەگونجێت؟',
+    hint: 'ئابووری (خواردنی ڕۆژانە)، مامناوەند و هاوسەنگ، یان کراوە',
   },
   {
     number: 23,
     category: 'تەواوکەر و پابەندبوون',
-    label: 'گەورەترین لەمپەر لە ڕابردوودا چی بووە بۆ بەردەوامبوون لە پلان؟',
-    hint: 'حەزی شیرینی، نەبوونی کات، گەشت یان بێزاربوون',
+    label: 'گەورەترین لەمپەر لە ڕابردوودا چی بووە بۆ بەردەوامبوونت لە ڕێجیم یان ڕاهێنان؟',
+    hint: 'نموونە: حەزی شیرینی شەوانە، کەمی کات، بێزاربوون یان لەدەستدانی حەماس',
   },
   {
     number: 24,
     category: 'تەواوکەر و پابەندبوون',
-    label: 'ئایا هیچ بۆنە یان ڕێکەوتێکی گرنگت لەپێشە؟',
-    hint: 'زەماوەند، گەشت یان بۆنەی تایبەت',
+    label: 'ئایا هیچ بۆنە، پێشبڕکێ یان ڕێکەوتێکی گرنگت لەپێشە؟',
+    hint: 'ئاهەنگ، گەشت، وێنەگرتن یان ئامانجێکی دیاریکراو',
   },
   {
     number: 25,
     category: 'تەواوکەر و پابەندبوون',
-    label: 'لە ١ تا ١٠ چەند پابەندیت و هیچ تێبینییەکی ترت هەیە؟',
-    hint: 'باشترین ڕێگا بۆ پەیوەندی: واتسئەپ، ئینستاگرام یان تێلێگرام',
+    label: 'لە ١ تا ١٠ چەند پابەندیت بە پلانەکەوە و هیچ تێبینییەکی تر هەیە ڕاهێنەر بیزانێت؟',
+    hint: 'ڕۆژی گونجاو بۆ پشکنین و باشترین ڕێگای پەیوەندی (واتسئەپ / ئینستاگرام)',
   },
 ];
 
@@ -410,6 +563,21 @@ const EN = {
     Supplements: 'Supplements',
     Meals: 'Meals',
   } as Record<string, string>,
+  noteCategoryMap: {
+    General: 'General',
+    'Check-in': 'Check-in',
+    'Injury / Health': 'Injury / Health',
+    Training: 'Training',
+    Nutrition: 'Nutrition',
+    'Payment / Plan': 'Payment / Plan',
+    Private: 'Private Note',
+  } as Record<string, string>,
+  bmiLabelMap: {
+    Underweight: 'Underweight',
+    Healthy: 'Healthy',
+    Overweight: 'Overweight',
+    Obese: 'Obese',
+  } as Record<string, string>,
 };
 
 const KU: typeof EN = {
@@ -476,7 +644,7 @@ const KU: typeof EN = {
     pendingSub: 'بێ کۆرس یان پلانی خۆراک',
     bodyPhotos: 'وێنەکانی پێشکەوتن',
     photosSub: 'پارێزراو لە کۆمپیوتەر',
-    templatesAdmins: 'قاڵبەکان · ستاف',
+    templatesAdmins: 'نموونەکان · ستاف',
     activeCoachesSub: 'ڕاهێنەری چالاک',
     queueTitle: 'ڕیزبەندی یاریزانەکان',
     needsPlanTab: 'پێویستی بە پلانە',
@@ -511,7 +679,7 @@ const KU: typeof EN = {
     currentWeight: 'کێش',
     startTarget: 'دەستپێک / ئامانج',
     heightBmi: 'باڵا · BMI',
-    tdeeTarget: 'وزەی ڕۆژانە · ئامانج',
+    tdeeTarget: 'کالۆری ڕۆژانە · ئامانج',
     questions25: '٢٥ پرسیار',
     bodyPhotos: 'وێنەکان',
     medicalAlert: 'ئاگاداری پزیشکی:',
@@ -586,7 +754,7 @@ const KU: typeof EN = {
   pdf: {
     exportPlayerTitle: 'دەرکردنی PDF',
     exportPlayersTitle: 'دەرکردنی PDF یاریزانەکان',
-    subtitle: 'پێشبینین و پاشەکەوتکردن وەک فایلی PDF یان چاپکردن.',
+    subtitle: 'پێشاندان و پاشەکەوتکردن وەک فایلی PDF یان چاپکردن.',
     rosterTab: 'خشتەی گشتی',
     dossiersTab: 'پرۆفایلی تەواوی یاریزانان',
     savePdfPrint: 'چاپکردن / پاشەکەوتی PDF',
@@ -667,6 +835,21 @@ const KU: typeof EN = {
     Supplements: 'تەواوکەرەکان',
     Meals: 'ژەمە ئامادەکان',
   } as Record<string, string>,
+  noteCategoryMap: {
+    General: 'گشتی',
+    'Check-in': 'پشکنین',
+    'Injury / Health': 'پێکان / تەندروستی',
+    Training: 'ڕاهێنان',
+    Nutrition: 'خۆراک',
+    'Payment / Plan': 'ئابوونە / پرۆگرام',
+    Private: 'تێبینی تایبەت',
+  } as Record<string, string>,
+  bmiLabelMap: {
+    Underweight: 'کەمکێش',
+    Healthy: 'ئاسایی',
+    Overweight: 'زێدەکێش',
+    Obese: 'قەڵەوی',
+  } as Record<string, string>,
 };
 
 export type Translations = typeof EN;
@@ -706,4 +889,51 @@ export function translateEquipment(equip: string, lang: Language): string {
 
 export function translateFoodCategory(cat: string, lang: Language): string {
   return TRANSLATIONS[lang].foodCategoryMap[cat] || cat;
+}
+
+export function translateNoteCategory(cat: string, lang: Language): string {
+  return TRANSLATIONS[lang].noteCategoryMap[cat] || cat;
+}
+
+export function translateBmiLabel(label: string, lang: Language): string {
+  return TRANSLATIONS[lang].bmiLabelMap[label] || label;
+}
+
+const API_ERROR_KU_MAP: Record<string, string> = {
+  'Authentication required. Please log in.': 'پێویستە بچیتە ژوورەوە.',
+  'Only the Gym Owner admin can perform this action.': 'تەنها خاوەنی جیم دەتوانێت ئەم کارە بکات.',
+  'Invalid username or password.': 'ناوی بەکارهێنەر یان وشەی نهێنی هەڵەیە.',
+  'Username and password are required.': 'ناوی بەکارهێنەر و وشەی نهێنی پێویستن.',
+  'This admin account is deactivated. Contact the Gym Owner.': 'ئەم هەژمارە ناچالاک کراوە. پەیوەندی بە خاوەنی جیمەوە بکە.',
+  'Current password is incorrect.': 'وشەی نهێنی ئێستا هەڵەیە.',
+  'Current password and new password (min 6 characters) are required.': 'وشەی نهێنی ئێستا و وشەی نهێنی نوێ (لانیکەم ٦ پیت) پێویستن.',
+  'Full name, username, and a password of at least 6 characters are required.': 'ناوی تەواو، ناوی بەکارهێنەر و وشەی نهێنی (لانیکەم ٦ پیت) پێویستن.',
+  'Full name, username, and password (at least 6 characters) are required.': 'ناوی تەواو، ناوی بەکارهێنەر و وشەی نهێنی (لانیکەم ٦ پیت) پێویستن.',
+  'Username may only contain letters, numbers, dots, underscores, or hyphens.': 'ناوی بەکارهێنەر تەنها پیتی ئینگلیزی، ژمارە، خاڵ یان هێڵی تێدا بێت.',
+  'Player full name is required.': 'ناوی تەواوی یاریزان پێویستە.',
+  'Player not found.': 'یاریزان نەدۆزرایەوە.',
+  'Admin not found.': 'ئەدمین نەدۆزرایەوە.',
+  'Course title is required.': 'ناونیشانی کۆرس پێویستە.',
+  'Food plan title is required.': 'ناونیشانی پلانی خۆراک پێویستە.',
+  'Note content is required.': 'دەقی تێبینی پێویستە.',
+  'Please upload a valid .db SQLite file.': 'تکایە فایلی .db ی دروست هەڵبژێرە.',
+  'Invalid file format. Expected a SQLite 3 database (.db) file.': 'فۆرماتی فایل هەڵەیە. پێویستە فایلی داتابەیسی SQLite (.db) بێت.',
+  'Invalid backup file format.': 'فۆرماتی فایلی باکئەپ هەڵەیە.',
+  'At least one active Gym Owner account must remain.': 'لانیکەم دەبێت یەک هەژماری خاوەنی جیم بمێنێتەوە.',
+  'You cannot deactivate your own active account.': 'ناتوانیت هەژماری چالاکی خۆت ناچالاک بکەیت.',
+  'You cannot delete your own currently logged-in account.': 'ناتوانیت هەژمارەکەی ئێستای خۆت بسڕیتەوە.',
+  'Only JPG, PNG, and WEBP image files are allowed.': 'تەنها وێنەی JPG، PNG و WEBP ڕێگەپێدراوە.',
+  'Only JPG, PNG, and WEBP image files are allowed for profile pictures.': 'بۆ وێنەی پرۆفایل تەنها فایلی JPG، PNG و WEBP ڕێگەپێدراوە.',
+};
+
+export function translateApiError(message: string, lang: Language): string {
+  if (lang !== 'ku' || !message) return message;
+  if (API_ERROR_KU_MAP[message]) return API_ERROR_KU_MAP[message];
+  if (message.startsWith('Username "') && message.endsWith('" is already taken.')) {
+    return 'ئەم ناوی بەکارهێنەرە پێشتر بەکارهاتووە.';
+  }
+  if (message.startsWith('Player code "') && message.endsWith('" already exists.')) {
+    return 'ئەم کۆدەی یاریزان پێشتر تۆمار کراوە.';
+  }
+  return message;
 }

@@ -117,7 +117,7 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
     try {
       const firstName = player.full_name.split(/\s+/)[0] || player.full_name;
       const res = await api.post<{ foodPlan: PlayerFoodPlan }>(`/api/food-plans/player/${player.id}`, {
-        title: `${firstName} · Custom Food Plan`,
+        title: `${firstName} · ${isKu ? 'پلانی خۆراکی تایبەت' : 'Custom Food Plan'}`,
         goal: player.goal,
         targetCalories: suggestedMacros.targetCalories,
         targetProtein: suggestedMacros.proteinG,
@@ -125,9 +125,9 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
         targetFats: suggestedMacros.fatsG,
         waterLiters: 3.5,
         meals: [
-          { mealNumber: 1, name: 'Meal 1: Breakfast', timeHint: '08:00 AM', notes: '', items: [] },
-          { mealNumber: 2, name: 'Meal 2: Lunch', timeHint: '01:00 PM', notes: '', items: [] },
-          { mealNumber: 3, name: 'Meal 3: Dinner', timeHint: '08:00 PM', notes: '', items: [] },
+          { mealNumber: 1, name: isKu ? 'ژەمی ١: نانی بەیانی' : 'Meal 1: Breakfast', timeHint: '08:00 AM', notes: '', items: [] },
+          { mealNumber: 2, name: isKu ? 'ژەمی ٢: نانی نیوەڕۆ' : 'Meal 2: Lunch', timeHint: '01:00 PM', notes: '', items: [] },
+          { mealNumber: 3, name: isKu ? 'ژەمی ٣: نانی ئێوارە' : 'Meal 3: Dinner', timeHint: '08:00 PM', notes: '', items: [] },
         ],
       });
       setSelectedPlanId(res.foodPlan.id);
@@ -254,7 +254,7 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
                 }`}
               >
                 {fp.is_active === 1 && <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" />}
-                {fp.title} · {formatDateShort(fp.start_date)}
+                {fp.title} · {formatDateShort(fp.start_date, lang)}
               </button>
             ))}
           </div>
@@ -275,7 +275,7 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
                     {isKu ? 'چالاک' : 'Active'}
                   </span>
                 ) : (
-                  <button type="button" onClick={() => void handleSetActive(currentPlan.id)} className="btn-secondary !px-3 !py-1 !text-xs">
+                  <button type="button" onClick={() => void handleSetActive(currentPlan.id)} className="btn-secondary btn-sm">
                     {isKu ? 'بیکە بە چالاک' : 'Set Active'}
                   </button>
                 )}

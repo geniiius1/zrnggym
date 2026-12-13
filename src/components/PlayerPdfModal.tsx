@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { FileDown, Printer } from 'lucide-react';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { translateGender, translateGoal, translatePose, translateStatus } from '../i18n/translations';
+import { translateGender, translateGoal, translateNoteCategory, translatePose, translateStatus } from '../i18n/translations';
 import type { PlayerDetailResponse, PlayerSummary } from '../types';
 import { calcBmi, calcMacroEstimate, formatDateShort, sumFoodPlanMacros } from '../utils/format';
 import { Modal } from './Modal';
@@ -64,11 +64,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
     window.print();
   };
 
-  const todayStr = new Date().toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const todayStr = formatDateShort(new Date().toISOString().slice(0, 10), lang);
 
   const renderBrandHeader = (badgeText: string) => (
     <div className="mb-5 flex items-start justify-between border-b-2 border-teal-800 pb-3.5">
@@ -76,8 +72,10 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
         <div className="text-xl font-extrabold tracking-tight text-slate-900">{gym.gymName}</div>
         {gym.gymTagline && <div className="text-xs text-slate-500">{gym.gymTagline}</div>}
         {(gym.gymSocial || gym.gymPhone || gym.gymAddress) && (
-          <div className="mt-1 text-[11px] text-slate-500">
-            {[gym.gymSocial, gym.gymPhone, gym.gymAddress].filter(Boolean).join(' · ')}
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+            {gym.gymSocial && <span dir="ltr">{gym.gymSocial}</span>}
+            {gym.gymPhone && <span dir="ltr">· {gym.gymPhone}</span>}
+            {gym.gymAddress && <span>· {gym.gymAddress}</span>}
           </div>
         )}
       </div>
@@ -122,9 +120,11 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
               />
               <div>
                 <h2 className="text-lg font-extrabold text-slate-900">{player.full_name}</h2>
-                <div className="text-xs text-slate-600">
-                  {player.social_platform} {player.social_handle ? `(${player.social_handle})` : ''}
-                  {player.phone ? ` · ${player.phone}` : ''} · {formatDateShort(player.joined_at)}
+                <div className="flex flex-wrap items-center gap-x-1.5 text-xs text-slate-600">
+                  <span>{player.social_platform}</span>
+                  {player.social_handle && <span dir="ltr">({player.social_handle})</span>}
+                  {player.phone && <span dir="ltr">· {player.phone}</span>}
+                  <span>· {formatDateShort(player.joined_at, lang)}</span>
                 </div>
               </div>
             </div>
@@ -152,7 +152,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-500 uppercase">{isKu ? 'دەستپێک ← ئێستا' : 'Start → Current'}</div>
+              <div className="text-[10px] text-slate-500 uppercase">{isKu ? 'دەستپێک · ئێستا' : 'Start → Current'}</div>
               <div className="font-mono-num font-bold text-slate-900" dir="ltr">
                 {player.start_weight_kg ?? '-'} → {player.current_weight_kg ?? '-'} kg
               </div>
@@ -171,7 +171,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
             </div>
             <div>
               <div className="text-[10px] text-slate-500 uppercase">
-                {isKu ? 'وزەی ڕۆژانە / ئامانج' : 'TDEE / Target'}
+                {isKu ? 'کالۆری ڕۆژانە / ئامانج' : 'TDEE / Target'}
               </div>
               <div className="font-mono-num font-bold text-teal-700">
                 {macros.tdee} / {macros.targetCalories}
@@ -211,7 +211,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                       <span>{translatePose(ph.pose, lang)}</span>
                       <span>{ph.weight_kg ? `${ph.weight_kg} kg` : ''}</span>
                     </div>
-                    <div className="text-slate-500">{formatDateShort(ph.taken_date)}</div>
+                    <div className="text-slate-500">{formatDateShort(ph.taken_date, lang)}</div>
                     {ph.notes && <div className="mt-0.5 truncate text-slate-600">{ph.notes}</div>}
                   </div>
                 </div>
@@ -237,7 +237,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                   }`}
                 >
                   <div className="font-bold text-slate-800">
-                    Q{a.question_number}. {a.label}
+                    {isKu ? `${a.question_number}.` : `Q${a.question_number}.`} {a.label}
                   </div>
                   <div className="mt-0.5 whitespace-pre-wrap text-slate-600">
                     {a.answer.trim() || <span className="text-slate-400 italic">-</span>}
@@ -252,7 +252,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
         {includeCourse && activeCourse && (
           <div className="mb-4 space-y-2">
             <h3 className="border-b border-slate-200 pb-1 text-xs font-extrabold tracking-wider text-slate-700 uppercase">
-              {t.players.overview.activeCourse} · {activeCourse.title} ({activeCourse.days_per_week}d)
+              {t.players.overview.activeCourse} · {activeCourse.title} ({activeCourse.days_per_week} {isKu ? 'ڕۆژ' : 'd'})
             </h3>
             {activeCourse.days.map((day) => (
               <div key={day.dayNumber} className="print-break-inside-avoid rounded-lg border border-slate-300">
@@ -292,8 +292,11 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
             return (
               <div className="mb-4 space-y-2">
                 <h3 className="border-b border-slate-200 pb-1 text-xs font-extrabold tracking-wider text-slate-700 uppercase">
-                  {t.players.overview.activeFood} · {activeFood.title} ({totals.calories} kcal · {totals.protein}P /{' '}
-                  {totals.carbs}C / {totals.fats}F)
+                  {t.players.overview.activeFood} · {activeFood.title} ({totals.calories}{' '}
+                  {isKu ? 'کالۆری' : 'kcal'} · {totals.protein}
+                  {isKu ? 'پ' : 'P'} / {totals.carbs}
+                  {isKu ? 'ک' : 'C'} / {totals.fats}
+                  {isKu ? 'چ' : 'F'})
                 </h3>
                 {activeFood.meals.map((meal) => (
                   <div key={meal.mealNumber} className="print-break-inside-avoid rounded-lg border border-slate-300">
@@ -307,7 +310,9 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                           <tr key={idx}>
                             <td className="px-3 py-1 font-semibold">{it.foodName}</td>
                             <td className="px-2 py-1 text-slate-600">{it.quantityLabel}</td>
-                            <td className="font-mono-num px-3 py-1 text-end">{Math.round(it.calories)} kcal</td>
+                            <td className="font-mono-num px-3 py-1 text-end">
+                              {Math.round(it.calories)} {isKu ? 'کالۆری' : 'kcal'}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -329,7 +334,9 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                 <div className="space-y-1.5 text-[11px]">
                   {notes.map((n) => (
                     <div key={n.id} className="border-b border-slate-100 pb-1 last:border-b-0">
-                      <span className="font-bold">[{n.category}] {n.title ? `${n.title}: ` : ''}</span>
+                      <span className="font-bold">
+                        [{translateNoteCategory(n.category, lang)}] {n.title ? `${n.title}: ` : ''}
+                      </span>
                       <span className="text-slate-700">{n.content}</span>
                     </div>
                   ))}
@@ -354,7 +361,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                   <tbody className="divide-y divide-slate-100">
                     {checkins.map((c) => (
                       <tr key={c.id}>
-                        <td className="py-0.5">{formatDateShort(c.checkin_date)}</td>
+                        <td className="py-0.5">{formatDateShort(c.checkin_date, lang)}</td>
                         <td className="font-mono-num font-bold">{c.weight_kg ? `${c.weight_kg}kg` : '-'}</td>
                         <td className="font-mono-num">{c.waist_cm ? `${c.waist_cm}cm` : '-'}</td>
                         <td className="font-mono-num">{c.body_fat_pct ? `${c.body_fat_pct}%` : '-'}</td>
@@ -522,7 +529,7 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
               type="button"
               disabled={mode === 'multi' && layout === 'dossiers' && loadingBulk}
               onClick={handlePrintPdf}
-              className="btn-primary !px-4 !py-2 !text-xs"
+              className="btn-primary btn-sm"
             >
               {mode === 'single' ? <FileDown className="h-4 w-4" /> : <Printer className="h-4 w-4" />}
               {t.pdf.savePdfPrint}

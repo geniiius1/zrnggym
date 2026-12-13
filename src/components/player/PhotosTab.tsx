@@ -119,7 +119,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
             <button
               type="button"
               onClick={() => setCompareMode((prev) => !prev)}
-              className="btn-secondary !px-3.5 !py-1.5 !text-xs"
+              className="btn-secondary btn-sm"
             >
               <Columns2 className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
               {compareMode
@@ -255,7 +255,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
                   >
                     {photos.map((p) => (
                       <option key={p.id} value={p.id}>
-                        {formatDateShort(p.taken_date)} · {translatePose(p.pose, lang)}{' '}
+                        {formatDateShort(p.taken_date, lang)} · {translatePose(p.pose, lang)}{' '}
                         {p.weight_kg ? `(${p.weight_kg}kg)` : ''}
                       </option>
                     ))}
@@ -272,7 +272,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
                 </div>
                 <div className="flex items-center justify-between text-xs text-[#47544F] dark:text-[#C4D0CC]">
                   <span>
-                    {translatePose(side.selected.pose, lang)} · {formatDateShort(side.selected.taken_date)}
+                    {translatePose(side.selected.pose, lang)} · {formatDateShort(side.selected.taken_date, lang)}
                   </span>
                   <span className="font-mono-num font-bold text-teal-700 dark:text-teal-400">
                     {side.selected.weight_kg ? `${side.selected.weight_kg} kg` : ''}
@@ -313,7 +313,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
 
               <div className="p-3.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-bold text-[#17201D] dark:text-white">{formatDateShort(photo.taken_date)}</span>
+                  <span className="font-bold text-[#17201D] dark:text-white">{formatDateShort(photo.taken_date, lang)}</span>
                   <span className="font-mono-num font-bold text-teal-700 dark:text-teal-400">
                     {photo.weight_kg ? `${photo.weight_kg} kg` : ''}
                   </span>
@@ -322,7 +322,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
                   <p className="mt-1 line-clamp-1 text-xs text-[#6B7974] dark:text-[#96A49F]">{photo.notes}</p>
                 )}
                 <div className="mt-2.5 flex items-center justify-between border-t border-[#EAECE8] pt-2 text-[11px] text-[#7D8A85] dark:border-white/[0.06]">
-                  <span>{photo.uploaded_by_name || 'Coach'}</span>
+                  <span>{photo.uploaded_by_name || (isKu ? 'ڕاهێنەر' : 'Coach')}</span>
                   <button
                     type="button"
                     onClick={() => void handleDeletePhoto(photo.id)}
