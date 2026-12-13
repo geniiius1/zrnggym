@@ -46,8 +46,18 @@ export const WeightChart: React.FC<{ checkins: PlayerCheckin[]; targetWeight?: n
       : '';
 
   return (
-    <div className="w-full overflow-x-auto" dir="ltr">
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-48 w-full min-w-[360px]">
+    <div className="w-full space-y-1.5">
+      {targetWeight ? (
+        <div className="flex items-center justify-end gap-1.5 text-[11px] font-semibold text-sky-700 dark:text-sky-400">
+          <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-sky-600 dark:border-sky-400" />
+          <span>{isKu ? 'کێشی ئامانج:' : 'Target:'}</span>
+          <span className="font-mono-num font-bold" dir="ltr">
+            {targetWeight} kg
+          </span>
+        </div>
+      ) : null}
+      <div className="w-full overflow-x-auto" dir="ltr">
+        <svg viewBox={`0 0 ${width} ${height}`} className="h-48 w-full min-w-[360px]">
         <defs>
           <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#0f766e" stopOpacity="0.24" />
@@ -79,8 +89,8 @@ export const WeightChart: React.FC<{ checkins: PlayerCheckin[]; targetWeight?: n
               strokeWidth="1.5"
               strokeDasharray="5 4"
             />
-            <text x={width - padR} y={getY(targetWeight) - 5} textAnchor="end" fontSize="10" fill="#0284c7" fontWeight="600">
-              {isKu ? `ئامانج ${targetWeight}kg` : `Target ${targetWeight}kg`}
+            <text x={width - padR} y={getY(targetWeight) - 5} textAnchor="end" fontSize="10" fill="#0284c7" fontWeight="700">
+              {`${targetWeight} kg`}
             </text>
           </g>
         ) : null}
@@ -105,7 +115,8 @@ export const WeightChart: React.FC<{ checkins: PlayerCheckin[]; targetWeight?: n
             </g>
           );
         })}
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 };

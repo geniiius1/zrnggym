@@ -120,7 +120,7 @@
 /* Clean A4 print formatting for exported Courses, Food Plans & Player PDFs */
 @page {
   size: A4;
-  margin: 12mm;
+  margin: 10mm;
 }
 
 @media print {
@@ -128,9 +128,16 @@
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
   }
+  html,
   body {
     background: #ffffff !important;
-    color: #1c2522 !important;
+    color: #17201d !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  /* Hide the interactive web shell whenever a dedicated .print-sheet portal is active */
+  body:has(> .print-sheet) > #root {
+    display: none !important;
   }
   .no-print {
     display: none !important;
@@ -139,6 +146,10 @@
     display: block !important;
   }
   .print-sheet {
+    display: block !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #17201d !important;
     box-shadow: none !important;
     border: none !important;
     margin: 0 !important;
