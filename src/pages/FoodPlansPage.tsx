@@ -390,10 +390,14 @@ export const FoodPlansPage: React.FC = () => {
                       <td className="px-3 py-3">{translateFoodCategory(f.category, lang)}</td>
                       <td className="px-3 py-3 text-[#6B7974]">{f.serving_label}</td>
                       <td className="font-mono-num px-3 py-3 text-end font-bold text-teal-700 dark:text-teal-400">
-                        {f.calories} kcal
+                        <span dir="ltr" className="inline-block">
+                          {f.calories} {isKu ? 'کالۆری' : 'kcal'}
+                        </span>
                       </td>
                       <td className="font-mono-num px-3 py-3 text-end">
-                        {f.protein_g} / {f.carbs_g} / {f.fats_g}
+                        <span dir="ltr" className="inline-block">
+                          {f.protein_g} / {f.carbs_g} / {f.fats_g}
+                        </span>
                       </td>
                       <td className="px-3 py-3 text-end">
                         <button

@@ -194,10 +194,12 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                   </span>
                 )}
               </div>
-              <div className="font-mono-num mt-0.5 text-sm font-extrabold text-[#17201D]" dir="ltr">
-                {player.current_weight_kg ?? '-'} kg{' '}
-                <span className="text-[11px] font-normal text-[#7D8A85]">
-                  ({player.start_weight_kg ?? '-'} → {player.target_weight_kg ?? '-'})
+              <div className="font-mono-num mt-0.5 text-sm font-extrabold text-[#17201D]">
+                <span dir="ltr" className="inline-block">
+                  {player.current_weight_kg ?? '-'} kg{' '}
+                  <span className="text-[11px] font-normal text-[#7D8A85]">
+                    ({player.start_weight_kg ?? '-'} → {player.target_weight_kg ?? '-'})
+                  </span>
                 </span>
               </div>
             </div>
@@ -205,14 +207,18 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
             <div className="rounded-xl border border-[#E4E8E2] bg-[#F7F9F6] p-3">
               <div className="text-[11px] font-semibold text-[#6B7974]">{t.players.heightBmi}</div>
               <div className="font-mono-num mt-0.5 text-sm font-bold text-[#2A3531]">
-                {player.height_cm ?? '-'} cm {bmi ? `· BMI ${bmi.value}` : ''}
+                <span dir="ltr" className="inline-block">
+                  {player.height_cm ?? '-'} cm {bmi ? `· BMI ${bmi.value}` : ''}
+                </span>
               </div>
             </div>
 
             <div className="rounded-xl border border-[#E4E8E2] bg-[#F7F9F6] p-3">
               <div className="text-[11px] font-semibold text-[#6B7974]">{t.players.tdeeTarget}</div>
               <div className="font-mono-num mt-0.5 text-sm font-bold text-[#0F6D66]">
-                {macros.tdee} · {macros.targetCalories} kcal
+                <span dir="ltr" className="inline-block">
+                  {macros.tdee} · {macros.targetCalories} kcal
+                </span>
               </div>
             </div>
 
@@ -268,7 +274,11 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                   <div className="bg-white px-3 py-2 text-[11px] text-[#47544F]">
                     <div className="flex items-center justify-between font-bold text-[#17201D]">
                       <span>{formatDateShort(ph.taken_date, lang)}</span>
-                      {ph.weight_kg ? <span className="font-mono-num text-[#0F6D66]">{ph.weight_kg} kg</span> : null}
+                      {ph.weight_kg ? (
+                        <span className="font-mono-num text-[#0F6D66]" dir="ltr">
+                          {ph.weight_kg} kg
+                        </span>
+                      ) : null}
                     </div>
                     {ph.notes && <div className="mt-0.5 truncate text-[10px] text-[#6B7974]">{ph.notes}</div>}
                   </div>
@@ -411,7 +421,9 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                 <div className="grid grid-cols-4 gap-2.5 rounded-xl border border-[#E4E8E2] bg-[#F7F9F6] p-3 text-center text-xs">
                   <div>
                     <div className="text-[10px] font-semibold text-[#6B7974]">{isKu ? 'کالۆری' : 'Calories'}</div>
-                    <div className="font-mono-num text-sm font-extrabold text-[#0F6D66]">{totals.calories} kcal</div>
+                    <div className="font-mono-num text-sm font-extrabold text-[#0F6D66]" dir="ltr">
+                      {totals.calories} kcal
+                    </div>
                   </div>
                   <div>
                     <div className="text-[10px] font-semibold text-[#6B7974]">{isKu ? 'پرۆتین' : 'Protein'}</div>
@@ -519,10 +531,20 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                         <tr key={c.id}>
                           <td className="py-1.5">{formatDateShort(c.checkin_date, lang)}</td>
                           <td className="font-mono-num font-bold text-[#0F6D66]">
-                            {c.weight_kg ? `${c.weight_kg}kg` : '-'}
+                            <span dir="ltr" className="inline-block">
+                              {c.weight_kg ? `${c.weight_kg} kg` : '-'}
+                            </span>
                           </td>
-                          <td className="font-mono-num">{c.waist_cm ? `${c.waist_cm}cm` : '-'}</td>
-                          <td className="font-mono-num">{c.body_fat_pct ? `${c.body_fat_pct}%` : '-'}</td>
+                          <td className="font-mono-num">
+                            <span dir="ltr" className="inline-block">
+                              {c.waist_cm ? `${c.waist_cm} cm` : '-'}
+                            </span>
+                          </td>
+                          <td className="font-mono-num">
+                            <span dir="ltr" className="inline-block">
+                              {c.body_fat_pct ? `${c.body_fat_pct}%` : '-'}
+                            </span>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -588,7 +610,10 @@ export const PlayerPdfModal: React.FC<PlayerPdfModalProps> = (props) => {
                       {p.height_cm ? `${p.height_cm} cm` : '-'}
                     </div>
                     <div className="text-[10px] text-[#7D8A85]">
-                      {isKu ? 'ئامانج:' : 'Target:'} {p.target_weight_kg ?? '-'} kg {bmi ? `· BMI ${bmi.value}` : ''}
+                      {isKu ? 'ئامانج:' : 'Target:'}{' '}
+                      <span dir="ltr" className="inline-block">
+                        {p.target_weight_kg ? `${p.target_weight_kg} kg` : '-'} {bmi ? `· BMI ${bmi.value}` : ''}
+                      </span>
                     </div>
                   </td>
                   <td className="px-3 py-3">

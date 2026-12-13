@@ -117,9 +117,11 @@ export const PrintPlanModal: React.FC<PrintPlanModalProps> = ({
         </div>
         <div>
           <div className="text-[#6B7974]">{isKu ? 'کێش و باڵا' : 'Body Metrics'}</div>
-          <div className="font-mono-num mt-0.5 font-bold text-[#17201D]" dir="ltr">
-            {player.current_weight_kg ? `${player.current_weight_kg} kg` : '-'} /{' '}
-            {player.height_cm ? `${player.height_cm} cm` : '-'}
+          <div className="font-mono-num mt-0.5 font-bold text-[#17201D]">
+            <span dir="ltr" className="inline-block">
+              {player.current_weight_kg ? `${player.current_weight_kg} kg` : '-'} /{' '}
+              {player.height_cm ? `${player.height_cm} cm` : '-'}
+            </span>
           </div>
         </div>
         <div>
@@ -225,7 +227,9 @@ export const PrintPlanModal: React.FC<PrintPlanModalProps> = ({
               <div className="grid grid-cols-4 gap-2.5 rounded-2xl border border-[#E4E8E2] bg-[#F7F9F6] p-3.5 text-center text-xs">
                 <div>
                   <div className="text-[#6B7974]">{isKu ? 'کالۆری' : 'Calories'}</div>
-                  <div className="font-mono-num text-sm font-extrabold text-[#0F6D66]">{totals.calories} kcal</div>
+                  <div className="font-mono-num text-sm font-extrabold text-[#0F6D66]" dir="ltr">
+                    {totals.calories} kcal
+                  </div>
                 </div>
                 <div>
                   <div className="text-[#6B7974]">{isKu ? 'پرۆتین' : 'Protein'}</div>

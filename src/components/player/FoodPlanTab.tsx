@@ -286,9 +286,16 @@ export const FoodPlanTab: React.FC<FoodPlanTabProps> = ({ player, foodPlans, onU
                   className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800 hover:bg-sky-100 dark:border-sky-800/50 dark:bg-sky-950/40 dark:text-sky-300"
                 >
                   <Calculator className="h-3.5 w-3.5" />
-                  {isKu
-                    ? `پێشنیار: ${suggestedMacros.targetCalories} kcal`
-                    : `Auto-Calc (${suggestedMacros.targetCalories} kcal)`}
+                  {isKu ? (
+                    <>
+                      پێشنیار:{' '}
+                      <span dir="ltr" className="inline-block">
+                        {suggestedMacros.targetCalories} kcal
+                      </span>
+                    </>
+                  ) : (
+                    `Auto-Calc (${suggestedMacros.targetCalories} kcal)`
+                  )}
                 </button>
               </div>
 

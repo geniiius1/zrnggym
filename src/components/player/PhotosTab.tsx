@@ -274,7 +274,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
                   <span>
                     {translatePose(side.selected.pose, lang)} · {formatDateShort(side.selected.taken_date, lang)}
                   </span>
-                  <span className="font-mono-num font-bold text-teal-700 dark:text-teal-400">
+                  <span className="font-mono-num font-bold text-teal-700 dark:text-teal-400" dir="ltr">
                     {side.selected.weight_kg ? `${side.selected.weight_kg} kg` : ''}
                   </span>
                 </div>
@@ -314,7 +314,7 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ playerId, photos, currentW
               <div className="p-3.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-[#17201D] dark:text-white">{formatDateShort(photo.taken_date, lang)}</span>
-                  <span className="font-mono-num font-bold text-teal-700 dark:text-teal-400">
+                  <span className="font-mono-num font-bold text-teal-700 dark:text-teal-400" dir="ltr">
                     {photo.weight_kg ? `${photo.weight_kg} kg` : ''}
                   </span>
                 </div>

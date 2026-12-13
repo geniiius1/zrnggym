@@ -272,23 +272,29 @@ export const PlayerDetailPage: React.FC = () => {
                 </span>
               )}
             </div>
-            <div className="font-mono-num mt-0.5 text-sm font-extrabold text-[#17201D] dark:text-white" dir="ltr">
-              {player.current_weight_kg ?? '-'} kg{' '}
-              <span className="text-xs font-normal text-[#7D8A85]">
-                ({player.start_weight_kg ?? '-'} → {player.target_weight_kg ?? '-'})
+            <div className="font-mono-num mt-0.5 text-sm font-extrabold text-[#17201D] dark:text-white">
+              <span dir="ltr" className="inline-block">
+                {player.current_weight_kg ?? '-'} kg{' '}
+                <span className="text-xs font-normal text-[#7D8A85]">
+                  ({player.start_weight_kg ?? '-'} → {player.target_weight_kg ?? '-'})
+                </span>
               </span>
             </div>
           </div>
           <div className="calm-surface p-3">
             <div className="text-[11px] font-semibold text-[#6B7974]">{t.players.heightBmi}</div>
             <div className="font-mono-num mt-0.5 text-sm font-bold text-[#2A3531] dark:text-[#E2E8E5]">
-              {player.height_cm ?? '-'} cm {bmi ? `· BMI ${bmi.value}` : ''}
+              <span dir="ltr" className="inline-block">
+                {player.height_cm ?? '-'} cm {bmi ? `· BMI ${bmi.value}` : ''}
+              </span>
             </div>
           </div>
           <div className="calm-surface p-3">
             <div className="text-[11px] font-semibold text-[#6B7974]">{t.players.tdeeTarget}</div>
             <div className="font-mono-num mt-0.5 text-sm font-bold text-teal-700 dark:text-teal-400">
-              {macroEst.tdee} · {macroEst.targetCalories} kcal
+              <span dir="ltr" className="inline-block">
+                {macroEst.tdee} · {macroEst.targetCalories} kcal
+              </span>
             </div>
           </div>
           <button
@@ -442,7 +448,9 @@ export const PlayerDetailPage: React.FC = () => {
                   <div>
                     <div className="font-bold text-[#17201D] dark:text-white">{activeFoodPlan.title}</div>
                     <div className="font-mono-num mt-1 text-xs text-[#6B7974]">
-                      {sumFoodPlanMacros(activeFoodPlan.meals).calories} kcal · {activeFoodPlan.target_calories} kcal
+                      <span dir="ltr" className="inline-block">
+                        {sumFoodPlanMacros(activeFoodPlan.meals).calories} kcal · {activeFoodPlan.target_calories} kcal
+                      </span>
                     </div>
                   </div>
                 ) : (

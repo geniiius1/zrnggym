@@ -327,10 +327,20 @@ export const NotesCheckinsTab: React.FC<NotesCheckinsTabProps> = ({
                     <tr key={c.id}>
                       <td className="px-4 py-2.5 font-semibold">{formatDateShort(c.checkin_date, lang)}</td>
                       <td className="font-mono-num px-3 py-2.5 font-bold text-teal-700 dark:text-teal-400">
-                        {c.weight_kg ? `${c.weight_kg} kg` : '-'}
+                        <span dir="ltr" className="inline-block">
+                          {c.weight_kg ? `${c.weight_kg} kg` : '-'}
+                        </span>
                       </td>
-                      <td className="font-mono-num px-3 py-2.5">{c.waist_cm ? `${c.waist_cm} cm` : '-'}</td>
-                      <td className="font-mono-num px-3 py-2.5">{c.body_fat_pct ? `${c.body_fat_pct}%` : '-'}</td>
+                      <td className="font-mono-num px-3 py-2.5">
+                        <span dir="ltr" className="inline-block">
+                          {c.waist_cm ? `${c.waist_cm} cm` : '-'}
+                        </span>
+                      </td>
+                      <td className="font-mono-num px-3 py-2.5">
+                        <span dir="ltr" className="inline-block">
+                          {c.body_fat_pct ? `${c.body_fat_pct}%` : '-'}
+                        </span>
+                      </td>
                       <td className="max-w-[160px] truncate px-3 py-2.5 text-[#6B7974]">{c.notes || '-'}</td>
                       <td className="px-3 py-2.5 text-end">
                         <button type="button" onClick={() => void handleDeleteCheckin(c.id)} className="text-[#8B9893] hover:text-rose-600">

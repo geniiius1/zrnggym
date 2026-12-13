@@ -279,11 +279,15 @@ export const PlayersPage: React.FC = () => {
                       </td>
                       <td className="font-mono-num px-4 py-3.5 text-xs text-[#2A3531] dark:text-[#D9E2DF]">
                         <div>
-                          {p.current_weight_kg ? `${p.current_weight_kg} kg` : '-'} ·{' '}
-                          {p.height_cm ? `${p.height_cm} cm` : '-'}
+                          <span dir="ltr" className="inline-block">
+                            {p.current_weight_kg ? `${p.current_weight_kg} kg` : '-'} ·{' '}
+                            {p.height_cm ? `${p.height_cm} cm` : '-'}
+                          </span>
                         </div>
                         <div className="text-[11px] text-[#7D8A85]">
-                          {bmi ? `BMI ${bmi.value}` : `${p.age || '-'}`}
+                          <span dir="ltr" className="inline-block">
+                            {bmi ? `BMI ${bmi.value}` : `${p.age || '-'}`}
+                          </span>
                         </div>
                       </td>
                       <td className="px-4 py-3.5">
@@ -369,11 +373,15 @@ export const PlayersPage: React.FC = () => {
                   <div className="calm-surface mt-4 grid grid-cols-3 gap-2 p-3 text-center text-xs">
                     <div>
                       <div className="text-[#7D8A85]">{lang === 'ku' ? 'کێش' : 'Weight'}</div>
-                      <div className="font-mono-num font-bold">{p.current_weight_kg ?? '-'} kg</div>
+                      <div className="font-mono-num font-bold" dir="ltr">
+                        {p.current_weight_kg ? `${p.current_weight_kg} kg` : '-'}
+                      </div>
                     </div>
                     <div>
                       <div className="text-[#7D8A85]">{lang === 'ku' ? 'باڵا' : 'Height'}</div>
-                      <div className="font-mono-num font-bold">{p.height_cm ?? '-'} cm</div>
+                      <div className="font-mono-num font-bold" dir="ltr">
+                        {p.height_cm ? `${p.height_cm} cm` : '-'}
+                      </div>
                     </div>
                     <div>
                       <div className="text-[#7D8A85]">BMI</div>

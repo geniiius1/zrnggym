@@ -50,7 +50,16 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({ playerId, photo, o
         <div className="rounded-2xl bg-[#191F1D]/95 px-6 py-3 text-center text-sm text-white ring-1 ring-white/15">
           <div className="font-bold">
             {translatePose(photo.pose, lang)} · {formatDateShort(photo.taken_date, lang)}
-            {photo.weight_kg ? ` · ${photo.weight_kg} kg` : ''}
+            {photo.weight_kg ? (
+              <>
+                {' · '}
+                <span dir="ltr" className="inline-block">
+                  {photo.weight_kg} kg
+                </span>
+              </>
+            ) : (
+              ''
+            )}
           </div>
           {photo.notes && <div className="mt-1 text-xs text-stone-300">{photo.notes}</div>}
         </div>
