@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: 'Noto Kufi Arabic Variable', 'Noto Kufi Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #eef1ec;
+    color: #1b2421;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .dark body {
+    background-color: #121715;
+    color: #e4ebe7;
+  }
+
+  .font-mono-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: panelFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Eye-relaxing architectural sage & deep charcoal studio tokens */
+.calm-card {
+  @apply rounded-2xl border border-[#DFE5DD] bg-[#FBFBF9] shadow-[0_1px_2px_rgba(20,30,26,0.04),0_8px_24px_-8px_rgba(20,30,26,0.06)] dark:border-white/[0.08] dark:bg-[#19201E] dark:shadow-[0_6px_28px_-8px_rgba(0,0,0,0.45)];
+}
+
+.calm-surface {
+  @apply rounded-xl border border-[#E4E9E2] bg-[#F3F5F1] dark:border-white/[0.06] dark:bg-[#141A18];
+}
+
+.calm-input {
+  @apply w-full rounded-xl border border-[#D4DDD3] bg-[#F7F9F6] px-3.5 py-2.5 text-sm text-[#1B2421] placeholder-[#82918B] transition focus:border-teal-600 focus:bg-[#FCFCFA] focus:ring-2 focus:ring-teal-600/15 focus:outline-none dark:border-white/[0.11] dark:bg-[#131917] dark:text-[#E7EFEA] dark:placeholder-[#6B7B75] dark:focus:border-teal-400 dark:focus:bg-[#1D2523] dark:focus:ring-teal-400/15;
+}
+
+.btn-primary {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F6D66] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#127C74] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-teal-600 dark:text-[#F4FAF8] dark:hover:bg-teal-500;
+}
+
+.btn-secondary {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D4DDD3] bg-[#FCFCFA] px-4 py-2.5 text-sm font-semibold text-[#283430] shadow-2xs transition hover:border-[#BEC8BD] hover:bg-[#F1F4EF] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/[0.11] dark:bg-[#1E2624] dark:text-[#DEE7E3] dark:hover:border-white/20 dark:hover:bg-[#252E2B];
+}
+
+/* Soft adaptive scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 128, 120, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 128, 120, 0.5);
+}
+
+/* Clean A4 print formatting for exported Courses, Food Plans & Player PDFs */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1c2522 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}
