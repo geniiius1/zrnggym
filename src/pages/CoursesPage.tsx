@@ -234,7 +234,9 @@ export const CoursesPage: React.FC = () => {
                     <Dumbbell className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-[#17201D] dark:text-white">{tpl.title}</h3>
+                    <h3 className="text-base font-bold text-[#17201D] dark:text-white">
+                      <span dir="auto">{tpl.title}</span>
+                    </h3>
                     <div className="text-xs text-[#6B7974]">
                       {tpl.days_per_week} {isKu ? 'ڕۆژ/هەفتە' : 'Days/Wk'} · {translateLevel(tpl.level, lang)} ·{' '}
                       {translateGoal(tpl.goal, lang)}
@@ -244,14 +246,16 @@ export const CoursesPage: React.FC = () => {
 
                 {tpl.description && (
                   <p className="mt-3 text-xs leading-relaxed text-[#55635E] dark:text-[#A3B1AC]">
-                    {tpl.description}
+                    <span dir="auto">{tpl.description}</span>
                   </p>
                 )}
 
                 <div className="mt-4 space-y-1.5">
                   {tpl.days.map((d) => (
                     <div key={d.dayNumber} className="calm-surface flex items-center justify-between px-3 py-2 text-xs">
-                      <span className="truncate font-semibold text-[#2A3531] dark:text-[#E2E8E5]">{d.title}</span>
+                      <span className="truncate font-semibold text-[#2A3531] dark:text-[#E2E8E5]">
+                        <span dir="auto">{d.title}</span>
+                      </span>
                       <span className="font-mono-num shrink-0 text-[11px] text-[#7D8A85]">
                         {d.exercises.length}
                       </span>
@@ -381,13 +385,19 @@ export const CoursesPage: React.FC = () => {
                 <tbody className="divide-y divide-[#EEF1EC] dark:divide-white/[0.05]">
                   {filteredExercises.map((ex) => (
                     <tr key={ex.id}>
-                      <td className="px-5 py-3 font-semibold text-[#17201D] dark:text-white">{ex.name}</td>
+                      <td className="px-5 py-3 font-semibold text-[#17201D] dark:text-white">
+                        <span dir="auto">{ex.name}</span>
+                      </td>
                       <td className="px-3 py-3">{translateMuscle(ex.muscle_group, lang)}</td>
                       <td className="px-3 py-3 text-[#6B7974]">{translateEquipment(ex.equipment, lang)}</td>
                       <td className="font-mono-num px-3 py-3">
-                        {ex.default_sets}x{ex.default_reps} ({ex.default_rest})
+                        <span dir="ltr" className="inline-block">
+                          {ex.default_sets}x{ex.default_reps} ({ex.default_rest})
+                        </span>
                       </td>
-                      <td className="max-w-xs truncate px-3 py-3 text-[#6B7974]">{ex.cues || '-'}</td>
+                      <td className="max-w-xs truncate px-3 py-3 text-[#6B7974]">
+                        <span dir="auto">{ex.cues || '-'}</span>
+                      </td>
                       <td className="px-3 py-3 text-end">
                         <button
                           type="button"

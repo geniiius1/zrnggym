@@ -324,10 +324,12 @@ export const DashboardPage: React.FC = () => {
                     </div>
                   </div>
                   {note.title && (
-                    <div className="mt-1.5 text-xs font-bold text-[#1C2522] dark:text-white">{note.title}</div>
+                    <div className="mt-1.5 text-xs font-bold text-[#1C2522] dark:text-white">
+                      <span dir="auto">{note.title}</span>
+                    </div>
                   )}
                   <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#55635E] dark:text-[#9AA8A3]">
-                    {note.content}
+                    <span dir="auto">{note.content}</span>
                   </p>
                   <div className="mt-2 text-[10px] text-[#8B9893]">
                     {note.author_name || (lang === 'ku' ? 'ڕاهێنەر' : 'Coach')} · {formatDateShort(note.created_at, lang)}

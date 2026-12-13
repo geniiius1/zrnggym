@@ -313,13 +313,13 @@ export const PlayersPage: React.FC = () => {
                           <div className="flex items-center gap-1.5">
                             <Dumbbell className="h-3.5 w-3.5 shrink-0 text-teal-700 dark:text-teal-400" />
                             <span className="max-w-[165px] truncate text-[#2A3531] dark:text-[#E2E8E5]">
-                              {p.active_course_title || t.players.noCourseYet}
+                              <span dir="auto">{p.active_course_title || t.players.noCourseYet}</span>
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5">
                             <Utensils className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
                             <span className="max-w-[165px] truncate text-[#2A3531] dark:text-[#E2E8E5]">
-                              {p.active_food_plan_title || t.players.noFoodYet}
+                              <span dir="auto">{p.active_food_plan_title || t.players.noFoodYet}</span>
                             </span>
                           </div>
                         </div>

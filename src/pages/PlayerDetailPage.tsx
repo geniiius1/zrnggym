@@ -320,7 +320,8 @@ export const PlayerDetailPage: React.FC = () => {
           <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/75 px-4 py-2.5 text-xs font-semibold text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/35 dark:text-rose-200">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
             <div>
-              <span className="font-extrabold">{t.players.medicalAlert}</span> {player.medical_alert}
+              <span className="font-extrabold">{t.players.medicalAlert}</span>{' '}
+              <span dir="auto">{player.medical_alert}</span>
             </div>
           </div>
         )}
@@ -378,7 +379,9 @@ export const PlayerDetailPage: React.FC = () => {
                 <h3 className="mb-1.5 text-sm font-bold text-[#17201D] dark:text-white">
                   {t.players.overview.coachOverview}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#47544F] dark:text-[#B8C4BF]">{player.coach_summary}</p>
+                <p className="text-sm leading-relaxed text-[#47544F] dark:text-[#B8C4BF]">
+                  <span dir="auto">{player.coach_summary}</span>
+                </p>
               </div>
             )}
 
@@ -414,7 +417,9 @@ export const PlayerDetailPage: React.FC = () => {
                 </div>
                 {activeCourse ? (
                   <div>
-                    <div className="font-bold text-[#17201D] dark:text-white">{activeCourse.title}</div>
+                    <div className="font-bold text-[#17201D] dark:text-white">
+                      <span dir="auto">{activeCourse.title}</span>
+                    </div>
                     <div className="mt-1 text-xs text-[#6B7974]">
                       {activeCourse.days_per_week} {lang === 'ku' ? 'ڕۆژ' : 'days'} ·{' '}
                       {translateLevel(activeCourse.level, lang)} · {formatDateShort(activeCourse.start_date, lang)}
@@ -446,7 +451,9 @@ export const PlayerDetailPage: React.FC = () => {
                 </div>
                 {activeFoodPlan ? (
                   <div>
-                    <div className="font-bold text-[#17201D] dark:text-white">{activeFoodPlan.title}</div>
+                    <div className="font-bold text-[#17201D] dark:text-white">
+                      <span dir="auto">{activeFoodPlan.title}</span>
+                    </div>
                     <div className="font-mono-num mt-1 text-xs text-[#6B7974]">
                       <span dir="ltr" className="inline-block">
                         {sumFoodPlanMacros(activeFoodPlan.meals).calories} kcal · {activeFoodPlan.target_calories} kcal
@@ -515,7 +522,9 @@ export const PlayerDetailPage: React.FC = () => {
                       <div className="font-bold text-rose-800 dark:text-rose-300">
                         #{fa.question_number} · {fa.label}
                       </div>
-                      <div className="mt-1 text-[#2A3531] dark:text-[#E2E8E5]">{fa.answer}</div>
+                      <div className="mt-1 text-[#2A3531] dark:text-[#E2E8E5]">
+                        <span dir="auto">{fa.answer}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -541,8 +550,14 @@ export const PlayerDetailPage: React.FC = () => {
                 <div className="space-y-2">
                   {pinnedNotes.map((pn) => (
                     <div key={pn.id} className="rounded-xl bg-amber-50/70 p-3 text-xs dark:bg-amber-950/30">
-                      {pn.title && <div className="font-bold text-[#17201D] dark:text-white">{pn.title}</div>}
-                      <p className="mt-0.5 text-[#47544F] dark:text-[#C4D0CC]">{pn.content}</p>
+                      {pn.title && (
+                        <div className="font-bold text-[#17201D] dark:text-white">
+                          <span dir="auto">{pn.title}</span>
+                        </div>
+                      )}
+                      <p className="mt-0.5 text-[#47544F] dark:text-[#C4D0CC]">
+                        <span dir="auto">{pn.content}</span>
+                      </p>
                     </div>
                   ))}
                 </div>

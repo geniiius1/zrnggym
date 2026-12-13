@@ -248,10 +248,14 @@ export const FoodPlansPage: React.FC = () => {
                       <Utensils className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-[#17201D] dark:text-white">{tpl.title}</h3>
+                      <h3 className="text-base font-bold text-[#17201D] dark:text-white">
+                        <span dir="auto">{tpl.title}</span>
+                      </h3>
                       <div className="text-xs text-[#6B7974]">
                         {translateGoal(tpl.goal, lang)} · {tpl.meals.length} {isKu ? 'ژەم' : 'Meals'} ·{' '}
-                        {tpl.water_liters}L
+                        <span dir="ltr" className="inline-block">
+                          {tpl.water_liters}L
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -277,7 +281,7 @@ export const FoodPlansPage: React.FC = () => {
 
                   {tpl.description && (
                     <p className="mt-3 text-xs leading-relaxed text-[#55635E] dark:text-[#A3B1AC]">
-                      {tpl.description}
+                      <span dir="auto">{tpl.description}</span>
                     </p>
                   )}
                 </div>
@@ -386,9 +390,13 @@ export const FoodPlansPage: React.FC = () => {
                 <tbody className="divide-y divide-[#EEF1EC] dark:divide-white/[0.05]">
                   {filteredFoods.map((f) => (
                     <tr key={f.id}>
-                      <td className="px-5 py-3 font-semibold text-[#17201D] dark:text-white">{f.name}</td>
+                      <td className="px-5 py-3 font-semibold text-[#17201D] dark:text-white">
+                        <span dir="auto">{f.name}</span>
+                      </td>
                       <td className="px-3 py-3">{translateFoodCategory(f.category, lang)}</td>
-                      <td className="px-3 py-3 text-[#6B7974]">{f.serving_label}</td>
+                      <td className="px-3 py-3 text-[#6B7974]">
+                        <span dir="auto">{f.serving_label}</span>
+                      </td>
                       <td className="font-mono-num px-3 py-3 text-end font-bold text-teal-700 dark:text-teal-400">
                         <span dir="ltr" className="inline-block">
                           {f.calories} {isKu ? 'کالۆری' : 'kcal'}
